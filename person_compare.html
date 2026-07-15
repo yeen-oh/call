@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리콜 — 사람 상세 비교</title>
+<style>
+  :root{
+    --bg:#EEF0F4; --card:#FFFFFF; --line:#EAECF0;
+    --ink:#16181D; --sub:#6B7280; --faint:#9AA1AC;
+    --primary:#4F46E5; --primary-soft:#EEF0FF;
+    --green:#15A34A; --green-soft:#E7F6EC;
+    --amber:#E08600; --amber-soft:#FDF3E2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;background:var(--bg);color:var(--ink);padding:40px 24px 80px;}
+  h1{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px;}
+  p.sub{text-align:center;color:var(--sub);font-size:14px;margin-bottom:40px;}
+  .row{display:flex;gap:70px;justify-content:center;flex-wrap:wrap;}
+  .col{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:310px;}
+  .label{font-size:15px;font-weight:800;}
+  .label .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-left:7px;}
+  .tag.old{background:#F1F2F6;color:var(--sub);}
+  .tag.new{background:var(--primary);color:#fff;}
+  .cap{font-size:12.5px;color:var(--sub);line-height:1.7;text-align:left;}
+  .cap b{color:var(--ink);}
+
+  .phone{width:300px;height:680px;background:var(--card);border-radius:38px;box-shadow:0 18px 50px rgba(20,24,40,.14);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;}
+  .sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:11px;font-weight:700;flex:0 0 auto;}
+  .scr{flex:1;overflow-y:auto;padding:8px 16px 16px;}
+  .pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;}
+  .pill.g{background:var(--green-soft);color:var(--green);}
+
+  /* shared header */
+  .phead{text-align:center;padding:10px 0 2px;}
+  .phead .pc{width:58px;height:58px;border-radius:50%;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:27px;margin:0 auto 8px;}
+  .phead .pn{font-size:16px;font-weight:800;}
+  .phead .pp{font-size:11.5px;color:var(--sub);margin-top:4px;}
+  .grp{font-size:10.5px;font-weight:800;color:var(--faint);margin:16px 2px 8px;letter-spacing:.3px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;}
+  .ctop{font-size:11px;font-weight:700;color:var(--sub);margin-bottom:6px;}
+  .cmid{font-size:12.5px;line-height:1.5;}
+  .csm{font-size:11.5px;color:var(--sub);}
+
+  /* A: toolbar + timeline */
+  .toolbar{display:flex;gap:7px;margin:12px 0 14px;}
+  .toolbar .tb{flex:1;text-align:center;background:var(--primary-soft);color:var(--primary);border-radius:10px;padding:8px 0;font-size:10.5px;font-weight:700;}
+  .tl{position:relative;padding-left:16px;margin-top:4px;}
+  .tl .ev{position:relative;margin-bottom:13px;}
+  .tl .ev::before{content:"";position:absolute;left:-16px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--primary);}
+  .tl .ev::after{content:"";position:absolute;left:-12.5px;top:11px;bottom:-13px;width:1px;background:var(--line);}
+  .tl .ev:last-child::after{display:none;}
+  .tl .d{font-size:10.5px;color:var(--faint);font-weight:700;}
+  .tl .x{font-size:12.5px;margin-top:2px;}
+
+  /* B: new depth */
+  .hactions{position:absolute;top:36px;right:18px;display:flex;gap:12px;font-size:12px;font-weight:700;color:var(--primary);}
+  .rsum{background:linear-gradient(135deg,#4F46E5,#6E5CE8);color:#fff;border-radius:16px;padding:14px;margin-top:4px;}
+  .rsum .rl{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:6px;}
+  .rsum .rt{font-size:13px;line-height:1.55;}
+  .rsum .rev{display:inline-block;margin-top:9px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.18);border-radius:7px;padding:4px 9px;}
+  .apt{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line);}
+  .apt .as{font-size:15px;flex:0 0 auto;width:20px;text-align:center;}
+  .apt .ad{flex:1;}
+  .apt .an{font-size:12.5px;font-weight:700;}
+  .apt .am{font-size:11px;color:var(--sub);margin-top:2px;}
+  .prep{display:inline-block;background:var(--amber-soft);color:var(--amber);font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;margin-top:5px;}
+  .rem{display:flex;gap:9px;align-items:center;padding:9px 2px;}
+  .rem .ri{font-size:14px;flex:0 0 auto;}
+  .rem .rx{font-size:12.5px;}
+  .addnote{font-size:11.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:9px;padding:9px;text-align:center;margin-top:6px;}
+  .preview{background:#F6F7F9;border-radius:12px;padding:11px;font-size:12px;}
+  .preview .pl{font-size:10.5px;color:var(--faint);font-weight:700;margin-bottom:5px;}
+  .qact{display:flex;gap:8px;margin-top:14px;}
+  .qact .q{flex:1;text-align:center;border-radius:11px;padding:11px 0;font-size:12px;font-weight:700;background:var(--primary-soft);color:var(--primary);}
+  .qact .q.pri{background:var(--primary);color:#fff;}
+</style>
+</head>
+<body>
+  <h1>리콜 — 사람 상세 화면 비교</h1>
+  <p class="sub">"연락처 + 로그" → "관계를 이해한 비서"로</p>
+
+  <div class="row">
+
+    <!-- A -->
+    <div class="col">
+      <div class="label">A. 현재 <span class="tag old">로그형</span></div>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="scr">
+          <div class="phead"><div class="pc">🏋</div><div class="pn">헬스장 트레이너 <span style="font-size:12px;color:var(--sub);">추정</span></div><div class="pp">010-1234-5678 · 저장 안 함</div></div>
+          <div class="toolbar"><div class="tb">✏️ 수정</div><div class="tb">📝 메모</div><div class="tb">🗑 삭제</div></div>
+          <div class="card"><div class="ctop">💬 최근 무슨 얘기</div><div class="cmid">6/18 PT 시간 조율 · 토 11시 체험 예정</div></div>
+          <div class="card" style="background:var(--primary-soft);border:none;"><div class="ctop" style="color:var(--primary);">📅 다가오는 약속</div><div class="cmid" style="font-weight:800;">PT 체험 · 6/21 오전 11시</div></div>
+          <div class="grp">지난 기록</div>
+          <div class="tl">
+            <div class="ev"><div class="d">6/18 · 문자</div><div class="x">"토요일 11시 체험 가능하세요?"</div></div>
+            <div class="ev"><div class="d">6/14 · 문자</div><div class="x">PT 상담 시작</div></div>
+            <div class="ev"><div class="d">어제 · 통화</div><div class="x">부재중 (32초)</div></div>
+          </div>
+          <div class="card" style="margin-top:6px;"><div class="ctop">📞 전화 오면 이렇게 안내돼요</div><div class="csm">"PT 예약 관련 연락일 수 있어요"</div></div>
+        </div>
+      </div>
+      <div class="cap"><b>구조:</b> 연락처 + 활동 로그.<br>
+        "무슨 일이 있었나"는 보이지만,<br>
+        <b>관계를 이해했다는 느낌은 약함</b>.<br>
+        → 잘 만든 연락처 앱과 비슷해 보일 위험.</div>
+    </div>
+
+    <!-- B -->
+    <div class="col">
+      <div class="label">B. 제안 <span class="tag new">관계 이해형</span></div>
+      <div class="phone" style="position:relative;">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="hactions"><span>수정</span><span>🗑</span></div>
+        <div class="scr">
+          <div class="phead"><div class="pc">🏋</div><div class="pn">헬스장 트레이너 <span style="font-size:12px;color:var(--sub);">추정</span></div><div class="pp">010-1234-5678 · 저장 안 함 · <span class="pill g">신뢰</span></div></div>
+
+          <div class="rsum">
+            <div class="rl">어떤 사이인지</div>
+            <div class="rt">PT 체험을 상담 중인 헬스장 트레이너예요. 주로 <b>약속 시간을 정하는</b> 문자를 주고받았어요.</div>
+            <span class="rev">지난 연락 보기 ›</span>
+          </div>
+
+          <div class="grp">우리의 약속</div>
+          <div class="apt"><div class="as">⏳</div><div class="ad"><div class="an">PT 체험 수업</div><div class="am">6/21 (토) 오전 11시 · 다가오는 약속</div><span class="prep">🎒 운동복·실내화</span></div></div>
+          <div class="apt"><div class="as">✅</div><div class="ad"><div class="an">PT 상담</div><div class="am">6/14 · 완료</div></div></div>
+          <div class="apt"><div class="as">🔄</div><div class="ad"><div class="an">상담 시간 변경</div><div class="am">6/10 · 오후→오전 조정</div></div></div>
+
+          <div class="grp">기억해둘 것</div>
+          <div class="rem"><span class="ri">🎒</span><span class="rx">운동복·실내화 챙기기</span></div>
+          <div class="rem"><span class="ri">⏰</span><span class="rx">토요일 오전을 선호해요</span></div>
+          <div class="addnote">+ 메모 추가</div>
+
+          <div class="grp">전화 오면</div>
+          <div class="preview"><div class="pl">전화 올 때 이렇게 보여요</div>🏋 헬스장 · "PT 예약 관련일 수 있어요"</div>
+
+          <div class="qact"><div class="q">💬 문자</div><div class="q">📞 전화</div><div class="q pri">📅 약속 잡기</div></div>
+        </div>
+      </div>
+      <div class="cap"><b>구조:</b> 관계를 이해한 비서.<br>
+        ① <b>관계 요약</b>(AI 이해 + 근거)<br>
+        ② <b>약속 중심 히스토리</b>(완료·변경 결과까지)<br>
+        ③ <b>기억해둘 것</b>(준비물·선호) ← 핵심<br>
+        → "이 앱이 내 관계를 진짜 기억하네" 느낌.</div>
+    </div>
+
+  </div>
+</body>
+</html>

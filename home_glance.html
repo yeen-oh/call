@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리콜 — 홈 (글랜스 + 진입 덱)</title>
+<style>
+  :root{
+    --bg:#EEF0F4; --card:#fff; --line:#EAECF0; --ink:#16181D; --sub:#6B7280; --faint:#9AA1AC;
+    --primary:#4F46E5; --primary-soft:#EEF0FF; --green:#15A34A; --green-soft:#E7F6EC; --amber:#E08600; --amber-soft:#FDF3E2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;}
+  body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 20px 50px;}
+  h1.t{font-size:18px;font-weight:800;} p.s{color:var(--sub);font-size:12.5px;margin:6px 0 22px;text-align:center;}
+
+  .phone{width:330px;height:710px;background:#F7F8FA;border-radius:42px;border:1px solid var(--line);box-shadow:0 20px 56px rgba(20,24,40,.16);overflow:hidden;display:flex;flex-direction:column;position:relative;}
+  .sb{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:11px;font-weight:700;flex:0 0 auto;}
+  .content{flex:1;overflow-y:auto;padding:4px 18px 16px;}
+  .tab{flex:0 0 auto;height:56px;border-top:1px solid var(--line);display:flex;background:#fff;}
+  .tab .tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9.5px;color:var(--faint);}
+  .tab .tb.on{color:var(--primary);font-weight:700;} .tab .tb .ic{font-size:16px;}
+
+  .brand{display:flex;align-items:center;gap:9px;padding:8px 2px 0;}
+  .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#4F46E5,#7C5CE6);position:relative;flex:0 0 auto;box-shadow:0 5px 12px rgba(79,70,229,.32);}
+  .logo .eye{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;top:12px;}
+  .logo .eye.l{left:9px;} .logo .eye.r{right:9px;}
+  .logo .smile{position:absolute;width:11px;height:6px;border:2px solid #fff;border-top:none;border-radius:0 0 9px 9px;left:50%;transform:translateX(-50%);top:18px;}
+  .bname{font-size:16px;font-weight:800;letter-spacing:-.3px;}
+  .greet{padding:14px 2px 2px;}
+  .greet .gt{font-size:21px;font-weight:800;letter-spacing:-.3px;}
+  .greet .gw{font-size:12.5px;color:var(--sub);margin-top:5px;}
+
+  /* compact entry */
+  .entry{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#4F46E5,#7C5CE6);color:#fff;border-radius:16px;padding:14px 16px;margin:16px 0 4px;cursor:pointer;box-shadow:0 10px 22px rgba(79,70,229,.26);transition:transform .12s;}
+  .entry:active{transform:scale(.98);}
+  .entry .ebadge{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto;}
+  .entry .et{flex:1;}
+  .entry .e1{font-size:14px;font-weight:800;}
+  .entry .e2{font-size:11.5px;opacity:.9;margin-top:2px;}
+  .entry .echev{font-size:18px;opacity:.9;}
+
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 11px;}
+  .sec .sl{font-size:14px;font-weight:800;} .sec .sa{font-size:11px;color:var(--primary);font-weight:700;}
+  .appt{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:9px;}
+  .appt.added{animation:pop .5s ease;}
+  @keyframes pop{0%{transform:scale(.92);opacity:0;background:var(--primary-soft);}100%{transform:scale(1);opacity:1;}}
+  .appt .ai{width:38px;height:38px;border-radius:11px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}
+  .appt .aa{font-size:13px;font-weight:700;} .appt .ab{font-size:11px;color:var(--sub);margin-top:2px;} .appt .at{flex:1;}
+  .appt .atime{font-size:12px;font-weight:800;color:var(--primary);}
+  .fadd{background:var(--primary);color:#fff;border-radius:8px;padding:6px 10px;font-size:10.5px;font-weight:700;flex:0 0 auto;}
+  .search{display:flex;align-items:center;gap:9px;background:#F1F2F6;border-radius:12px;padding:12px 14px;font-size:13px;color:var(--faint);font-weight:600;margin-top:14px;}
+
+  /* deck overlay screen */
+  .deckscreen{position:absolute;inset:0;background:#F7F8FA;z-index:30;transform:translateY(100%);transition:transform .36s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;}
+  .deckscreen.show{transform:translateY(0);}
+  .dshead{display:flex;align-items:center;gap:12px;padding:48px 22px 6px;flex:0 0 auto;}
+  .dsback{font-size:22px;cursor:pointer;color:var(--ink);}
+  .dstitle{font-size:18px;font-weight:800;}
+  .dshint{font-size:11px;color:var(--faint);margin:0 22px 0;flex:0 0 auto;}
+  .deckwrap{flex:1;position:relative;padding:0 22px;}
+  .deck{position:relative;height:300px;margin-top:40px;}
+  .sqcard{position:absolute;left:0;right:0;top:0;height:260px;border-radius:24px;padding:20px;color:#fff;cursor:grab;box-shadow:0 16px 32px rgba(79,70,229,.28);transition:transform .4s ease, opacity .4s ease;display:flex;flex-direction:column;}
+  .sqcard:active{cursor:grabbing;}
+  .sq-top{display:flex;align-items:center;gap:9px;}
+  .sq-badge{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:21px;}
+  .sq-type{font-size:12.5px;font-weight:700;opacity:.92;}
+  .sq-mid{margin-top:auto;}
+  .sq-title{font-size:24px;font-weight:800;letter-spacing:-.4px;}
+  .sq-sub{font-size:13.5px;opacity:.92;margin-top:7px;}
+  .sq-foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;opacity:.9;}
+  .sq-foot .cue{background:rgba(255,255,255,.22);border-radius:8px;padding:4px 10px;font-weight:700;}
+  .empty{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;}
+  .empty .re{font-size:46px;} .empty .et2{font-size:17px;font-weight:800;} .empty .es{font-size:12.5px;color:var(--sub);}
+  .empty .eb{margin-top:10px;background:var(--primary);color:#fff;border-radius:12px;padding:11px 22px;font-size:13px;font-weight:700;cursor:pointer;}
+
+  /* bottom sheet */
+  .backdrop{position:absolute;inset:0;background:rgba(15,17,25,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40;}
+  .backdrop.show{opacity:1;pointer-events:auto;}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;z-index:41;transform:translateY(100%);transition:transform .34s cubic-bezier(.3,.8,.3,1);max-height:80%;display:flex;flex-direction:column;}
+  .sheet.show{transform:translateY(0);}
+  .grab{width:40px;height:4px;border-radius:2px;background:#DDE0E6;margin:12px auto 6px;flex:0 0 auto;}
+  .sheetscroll{overflow-y:auto;padding:8px 20px 8px;}
+  .sh-ic{width:54px;height:54px;border-radius:16px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px;}
+  .sh-title{font-size:21px;font-weight:800;}
+  .sh-when{font-size:14px;font-weight:700;color:var(--primary);margin-top:6px;}
+  .sh-row{display:flex;gap:10px;align-items:center;background:#F6F7F9;border-radius:12px;padding:12px;margin-top:14px;}
+  .sh-row .ri{font-size:18px;} .sh-row .rt{font-size:13px;font-weight:700;} .sh-row .rs{font-size:11px;color:var(--sub);margin-top:1px;}
+  .sh-block{margin-top:16px;} .sh-bl{font-size:11px;font-weight:800;color:var(--faint);margin-bottom:7px;}
+  .quote{background:#F6F7F9;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#444;line-height:1.5;}
+  .prep{display:inline-block;background:var(--amber-soft);color:var(--amber);font-size:12px;font-weight:800;border-radius:8px;padding:5px 11px;}
+  .filler{height:70px;}
+  .sh-actions{display:flex;gap:9px;padding:14px 20px 22px;flex:0 0 auto;border-top:1px solid var(--line);}
+  .sh-actions .b{text-align:center;border-radius:13px;padding:13px;font-size:14px;font-weight:700;}
+  .b.sec2{flex:1;background:#F1F2F6;color:var(--sub);} .b.edit{background:var(--primary-soft);color:var(--primary);padding:13px 16px;} .b.pri{flex:1;background:var(--primary);color:#fff;}
+
+  .note{font-size:12px;color:var(--sub);margin-top:20px;text-align:center;max-width:350px;line-height:1.6;}
+</style>
+</head>
+<body>
+  <h1 class="t">리콜 — 홈 (한눈에 보기 + 진입 덱)</h1>
+  <p class="s"><b>확인할 것 3개</b> 배너를 탭 → 스와이프 덱이 올라와요. 처리하면 아래 일정에 쌓여요.</p>
+
+  <div class="phone">
+    <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+    <div class="content">
+      <div class="brand"><span class="logo"><span class="eye l"></span><span class="eye r"></span><span class="smile"></span></span><span class="bname">리콜</span></div>
+      <div class="greet"><div class="gt">좋은 아침입니다 👋</div><div class="gw">6월 21일 토요일 · ☀️ 맑음 24° · 가볍게 나가세요</div></div>
+
+      <div class="entry" id="entry">
+        <div class="ebadge">🔔</div>
+        <div class="et"><div class="e1" id="eTitle">확인할 것 3개</div><div class="e2" id="eSub">부재중 · 새 약속 · 택배</div></div>
+        <div class="echev">›</div>
+      </div>
+
+      <div class="sec"><span class="sl">오늘 일정</span><span class="sa">모두 보기</span></div>
+      <div id="schedule">
+        <div class="appt"><div class="ai">🏥</div><div class="at"><div class="aa">스케일링</div><div class="ab">서울치과</div></div><div class="atime">15:30</div></div>
+      </div>
+
+      <div class="sec"><span class="sl">택배</span></div>
+      <div class="appt"><div class="ai">📦</div><div class="at"><div class="aa">CJ대한통운</div><div class="ab">송장 1234-5678 · 오후 도착</div></div><span class="fadd">추적</span></div>
+
+      <div class="search">🔍 이 번호, 뭐였지?</div>
+    </div>
+
+    <div class="tab">
+      <div class="tb on"><span class="ic">🏠</span>오늘</div>
+      <div class="tb"><span class="ic">📅</span>캘린더</div>
+      <div class="tb"><span class="ic">👤</span>사람</div>
+      <div class="tb"><span class="ic">🗂</span>정리함</div>
+    </div>
+
+    <!-- deck overlay -->
+    <div class="deckscreen" id="deckscreen">
+      <div class="dshead"><span class="dsback" id="dsback">←</span><span class="dstitle">확인할 것</span></div>
+      <div class="dshint" id="dshint">3장 · 밀어서 넘기기 · 탭하면 자세히</div>
+      <div class="deckwrap">
+        <div class="deck" id="deck">
+          <div class="sqcard" style="background:linear-gradient(135deg,#4F46E5,#7C5CE6)"
+            data-ic="📵" data-title="헬스장 (추정)" data-when="어제 · 오후 6:32" data-who="헬스장 트레이너 · 010-1234-5678"
+            data-quote="3일 전 PT 상담 문자를 주고받은 번호예요. 체험 예약 확인 전화일 수 있어요." data-prep="" data-act="reply">
+            <div class="sq-top"><span class="sq-badge">📵</span><span class="sq-type">부재중</span></div>
+            <div class="sq-mid"><div class="sq-title">헬스장 (추정)</div><div class="sq-sub">어제 18:32 · 답장 안 함</div></div>
+            <div class="sq-foot"><span>👆 탭하면 자세히</span><span class="cue">답장 / 나중에</span></div>
+          </div>
+          <div class="sqcard" style="background:linear-gradient(135deg,#7C3AED,#9B6BF0)"
+            data-ic="📅" data-title="PT 체험 수업" data-when="6월 21일 (토) · 오전 11:00" data-who="헬스장 트레이너"
+            data-quote="토요일 오전 11시 체험 가능합니다 😊" data-prep="운동복·실내화 챙기기" data-act="add">
+            <div class="sq-top"><span class="sq-badge">📅</span><span class="sq-type">문자에서 찾은 약속</span></div>
+            <div class="sq-mid"><div class="sq-title">PT 체험 수업</div><div class="sq-sub">토 11:00 · 헬스장 트레이너</div></div>
+            <div class="sq-foot"><span>👆 탭하면 자세히</span><span class="cue">추가 / 무시</span></div>
+          </div>
+          <div class="sqcard" style="background:linear-gradient(135deg,#0D9488,#2DB9AC)"
+            data-ic="📦" data-title="CJ대한통운" data-when="오늘 · 오후 도착 예정" data-who="송장 1234-5678-9012"
+            data-quote="상품이 배송 출발했습니다. 오늘 중 도착 예정입니다." data-prep="" data-act="track">
+            <div class="sq-top"><span class="sq-badge">📦</span><span class="sq-type">택배 도착</span></div>
+            <div class="sq-mid"><div class="sq-title">CJ대한통운</div><div class="sq-sub">오늘 오후 도착 예정</div></div>
+            <div class="sq-foot"><span>👆 탭하면 자세히</span><span class="cue">추적 / 넘김</span></div>
+          </div>
+          <div class="empty" id="empty"><div class="re">✅</div><div class="et2">다 확인했어요!</div><div class="es">추가한 일정은 홈에서 볼 수 있어요</div><div class="eb" id="eback">홈으로</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="backdrop" id="backdrop"></div>
+    <div class="sheet" id="sheet">
+      <div class="grab"></div>
+      <div class="sheetscroll">
+        <div class="sh-ic" id="shIc">📅</div>
+        <div class="sh-title" id="shTitle"></div>
+        <div class="sh-when" id="shWhen"></div>
+        <div class="sh-row"><span class="ri">👤</span><div><div class="rt" id="shWho"></div><div class="rs">연락처에 저장 안 함</div></div></div>
+        <div class="sh-block"><div class="sh-bl">💬 관련 문자</div><div class="quote" id="shQuote"></div></div>
+        <div class="sh-block" id="shPrepBlock"><div class="sh-bl">🎒 준비물</div><span class="prep" id="shPrep"></span></div>
+        <div class="filler"></div>
+      </div>
+      <div class="sh-actions">
+        <div class="b sec2" id="shNo">무시</div>
+        <div class="b edit">✏️</div>
+        <div class="b pri" id="shYes">일정에 추가</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">홈은 <b>일정이 한눈에</b> 보이고, 스와이프 덱은 <b>"확인할 것"을 탭</b>해야 올라와요.<br>→ 훑어보기(홈)와 집중 정리(덱)를 분리한 버전.</div>
+
+<script>
+  const entry=document.getElementById('entry'), deckscreen=document.getElementById('deckscreen');
+  const deck=document.getElementById('deck'), dshint=document.getElementById('dshint'), emptyEl=document.getElementById('empty');
+  const sheet=document.getElementById('sheet'), backdrop=document.getElementById('backdrop'), schedule=document.getElementById('schedule');
+  let cards=Array.from(deck.querySelectorAll('.sqcard'));
+
+  function updateEntry(){
+    const n=cards.length;
+    document.getElementById('eTitle').textContent = n>0? ('확인할 것 '+n+'개') : '다 확인했어요 ✅';
+    document.getElementById('eSub').textContent = n>0? '부재중 · 새 약속 · 택배' : '오늘 챙길 게 없어요';
+    entry.style.opacity = n>0? '1':'0.7';
+  }
+  function restack(){
+    cards.forEach((c,i)=>{
+      c.style.zIndex=30-i;
+      if(i===0){ c.style.transform='translateY(0) scale(1)'; c.style.opacity=1; }
+      else if(i<=2){ c.style.transform=`translateY(${-i*14}px) scale(${1-i*0.05})`; c.style.opacity=1; }
+      else { c.style.transform='translateY(-32px) scale(0.86)'; c.style.opacity=0; }
+    });
+    if(cards.length===0){ emptyEl.style.display='flex'; dshint.textContent='완료 ✅'; }
+    else dshint.textContent=cards.length+'장 · 밀어서 넘기기 · 탭하면 자세히';
+    updateEntry();
+  }
+  const front=()=>cards[0];
+
+  function openDeck(){ if(cards.length===0) return; deckscreen.classList.add('show'); }
+  function closeDeck(){ deckscreen.classList.remove('show'); }
+  entry.addEventListener('click', openDeck);
+  document.getElementById('dsback').addEventListener('click', closeDeck);
+  document.getElementById('eback').addEventListener('click', closeDeck);
+
+  function browse(dir){
+    const c=front(); if(!c) return;
+    c.style.transition='transform .38s ease, opacity .38s ease';
+    c.style.transform=`translateX(${dir*480}px) rotate(${dir*10}deg)`; c.style.opacity=0;
+    setTimeout(()=>{ cards.shift(); cards.push(c); c.style.transition='none'; restack(); }, 250);
+  }
+  function processCard(addToList){
+    const c=front(); if(!c) return;
+    c.style.transition='transform .4s ease, opacity .4s ease';
+    c.style.transform='translateY(-420px) scale(.8)'; c.style.opacity=0;
+    if(addToList) addPT();
+    setTimeout(()=>{ c.remove(); cards.shift(); restack(); }, 280);
+  }
+  function addPT(){
+    const d=document.createElement('div'); d.className='appt added';
+    d.innerHTML='<div class="ai">🏋</div><div class="at"><div class="aa">PT 체험 수업</div><div class="ab">헬스장 트레이너</div></div><div class="atime">11:00</div>';
+    schedule.insertBefore(d, schedule.firstChild);
+  }
+
+  function openSheet(c){
+    document.getElementById('shIc').textContent=c.dataset.ic;
+    document.getElementById('shTitle').textContent=c.dataset.title;
+    document.getElementById('shWhen').textContent=c.dataset.when;
+    document.getElementById('shWho').textContent=c.dataset.who;
+    document.getElementById('shQuote').textContent='"'+c.dataset.quote+'"';
+    const pb=document.getElementById('shPrepBlock');
+    if(c.dataset.prep){ pb.style.display='block'; document.getElementById('shPrep').textContent=c.dataset.prep; } else pb.style.display='none';
+    const a=c.dataset.act;
+    document.getElementById('shYes').textContent=a==='reply'?'문자 답장':a==='track'?'배송 추적':'일정에 추가';
+    document.getElementById('shNo').textContent=a==='reply'?'나중에':a==='track'?'넘김':'무시';
+    sheet.dataset.act=a; sheet.classList.add('show'); backdrop.classList.add('show');
+  }
+  function closeSheet(){ sheet.classList.remove('show'); backdrop.classList.remove('show'); }
+  backdrop.addEventListener('click', closeSheet);
+  document.getElementById('shYes').addEventListener('click', ()=>{ closeSheet(); processCard(sheet.dataset.act==='add'); });
+  document.getElementById('shNo').addEventListener('click', ()=>{ closeSheet(); processCard(false); });
+
+  let dragging=false, sx=0, dx=0, cur=null, moved=false;
+  deck.addEventListener('pointerdown', e=>{ cur=front(); if(!cur) return; dragging=true; sx=e.clientX; dx=0; moved=false; cur.style.transition='none'; try{cur.setPointerCapture(e.pointerId);}catch(_){} });
+  deck.addEventListener('pointermove', e=>{ if(!dragging||!cur) return; dx=e.clientX-sx; if(Math.abs(dx)>5) moved=true; cur.style.transform=`translateX(${dx}px) rotate(${dx*0.04}deg)`; });
+  deck.addEventListener('pointerup', ()=>{ if(!dragging||!cur) return; dragging=false;
+    if(!moved){ const c=cur; c.style.transition='transform .12s'; c.style.transform='scale(.98)'; setTimeout(()=>{ c.style.transform='translateY(0) scale(1)'; openSheet(c); },90); }
+    else if(dx>80) browse(1); else if(dx<-80) browse(-1);
+    else { cur.style.transition='transform .25s ease'; cur.style.transform='translateY(0) scale(1)'; }
+    cur=null; dx=0; });
+
+  restack();
+</script>
+</body>
+</html>

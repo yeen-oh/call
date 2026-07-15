@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리콜 — 전체 화면 시안</title>
+<style>
+  :root{
+    --bg:#EEF0F4; --card:#FFFFFF; --line:#EAECF0;
+    --ink:#16181D; --sub:#6B7280; --faint:#9AA1AC;
+    --primary:#4F46E5; --primary-soft:#EEF0FF;
+    --green:#15A34A; --green-soft:#E7F6EC;
+    --amber:#E08600; --amber-soft:#FDF3E2;
+    --red:#DC2626; --red-soft:#FCEBEB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;background:var(--bg);color:var(--ink);padding:36px 20px 80px;}
+  h1.page{font-size:24px;font-weight:800;text-align:center;}
+  p.psub{text-align:center;color:var(--sub);font-size:14px;margin:6px 0 26px;}
+  .grouphead{font-size:15px;font-weight:800;color:var(--primary);margin:34px 8px 16px;padding-left:10px;border-left:4px solid var(--primary);}
+  .row{display:flex;gap:26px;flex-wrap:wrap;}
+  .col{display:flex;flex-direction:column;gap:11px;align-items:center;}
+  .label{font-size:12.5px;font-weight:700;color:var(--sub);}
+  .label .n{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;font-size:10px;margin-right:5px;}
+
+  .phone{width:290px;height:600px;background:var(--card);border-radius:36px;box-shadow:0 16px 44px rgba(20,24,40,.13);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;}
+  .sb{height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:10.5px;font-weight:700;flex:0 0 auto;}
+  .scr{flex:1;overflow-y:auto;padding:6px 15px 14px;}
+  .tab{flex:0 0 auto;height:54px;border-top:1px solid var(--line);display:flex;}
+  .tab .t{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9.5px;color:var(--faint);}
+  .tab .t.on{color:var(--primary);font-weight:700;}
+  .tab .t .ic{font-size:16px;}
+
+  .pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;}
+  .pill.g{background:var(--green-soft);color:var(--green);}
+  .pill.a{background:var(--amber-soft);color:var(--amber);}
+  .pill.r{background:var(--red-soft);color:var(--red);}
+
+  .htitle{font-size:19px;font-weight:800;margin:8px 2px 2px;}
+  .hsub{font-size:12px;color:var(--sub);margin:0 2px 14px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:11px;}
+  .ctop{font-size:11px;font-weight:700;color:var(--sub);margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+  .cbig{font-size:14px;font-weight:800;}
+  .cmid{font-size:12.5px;margin-top:3px;}
+  .csm{font-size:11.5px;color:var(--sub);margin-top:3px;}
+  .btn{display:inline-block;margin-top:10px;background:var(--primary);color:#fff;border-radius:9px;padding:8px 13px;font-size:11.5px;font-weight:700;}
+  .btn.ghost{background:var(--primary-soft);color:var(--primary);}
+  .quote{background:#F6F7F9;border-radius:10px;padding:9px 11px;font-size:12px;color:#444;margin-top:8px;}
+
+  /* onboarding */
+  .ob{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px 26px;}
+  .ob .ic{font-size:54px;margin-top:30px;}
+  .ob .t{font-size:20px;font-weight:800;margin-top:22px;line-height:1.4;}
+  .ob .d{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.6;}
+  .ob .priv{background:var(--green-soft);color:var(--green);border-radius:13px;padding:13px;font-size:12px;font-weight:600;margin-top:auto;line-height:1.5;}
+  .ob .cta{background:var(--primary);color:#fff;border-radius:13px;padding:14px;font-size:14px;font-weight:700;width:100%;margin-top:13px;text-align:center;}
+
+  /* home */
+  .summary{background:linear-gradient(135deg,#4F46E5,#6E5CE8);color:#fff;border-radius:17px;padding:15px;font-size:14px;font-weight:700;line-height:1.5;margin:8px 0 14px;}
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:16px 2px 9px;}
+  .sec .st{font-size:14px;font-weight:800;}
+  .sec .sa{font-size:11px;color:var(--primary);font-weight:700;}
+  .appt{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:9px;}
+  .appt .ai{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto;}
+  .appt .at{flex:1;}
+  .appt .aa{font-size:13px;font-weight:700;}
+  .appt .ab{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .appt .atime{font-size:12px;font-weight:800;color:var(--primary);}
+  .search{display:flex;align-items:center;gap:8px;background:#F1F2F6;border-radius:11px;padding:11px 13px;font-size:12.5px;color:var(--faint);font-weight:600;margin-top:4px;}
+  .miss{display:flex;align-items:center;justify-content:space-between;background:var(--amber-soft);border-radius:12px;padding:10px 12px;font-size:12px;color:#7a5200;margin-bottom:9px;}
+  .miss b{color:#5e3f00;}
+  .miss .mv{font-size:11px;font-weight:800;color:var(--amber);}
+  .todo{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--amber-soft);border-radius:12px;margin-bottom:8px;}
+  .todo .ti{font-size:17px;flex:0 0 auto;}
+  .todo .tt{flex:1;font-size:12px;color:#7a5200;}
+  .todo .tt b{color:#5e3f00;font-weight:800;}
+  .todo .ta{font-size:10.5px;font-weight:800;color:#fff;background:var(--amber);border-radius:8px;padding:6px 11px;flex:0 0 auto;}
+  /* home v4 — home-like */
+  .ghead{padding:14px 2px 2px;}
+  .ghead .g1{font-size:21px;font-weight:800;letter-spacing:-.4px;}
+  .ghead .g2{font-size:12px;color:var(--sub);margin-top:5px;display:flex;align-items:center;gap:8px;}
+  .wchip{display:inline-flex;align-items:center;gap:4px;background:#EAF1FF;color:#2563EB;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:700;}
+  .hero2{background:linear-gradient(135deg,#4F46E5,#7C5CE6);color:#fff;border-radius:20px;padding:16px;margin:14px 0 4px;box-shadow:0 12px 28px rgba(79,70,229,.30);}
+  .hero2 .hlabel{font-size:11px;font-weight:700;color:rgba(255,255,255,.78);}
+  .hero2 .hmain{display:flex;align-items:center;gap:11px;margin-top:10px;}
+  .hero2 .hic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.20);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto;}
+  .hero2 .htitle2{font-size:17px;font-weight:800;}
+  .hero2 .hsub2{font-size:11.5px;color:rgba(255,255,255,.82);margin-top:2px;}
+  .hero2 .htime2{margin-left:auto;font-size:19px;font-weight:800;}
+  .hero2 .htip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.15);border-radius:11px;padding:10px 12px;margin-top:13px;font-size:11.5px;line-height:1.4;}
+  .chips{display:flex;gap:9px;overflow-x:auto;padding:2px 0 4px;margin:0 -2px;}
+  .chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:var(--amber-soft);border-radius:13px;padding:10px 13px;}
+  .chip .ci{font-size:15px;}
+  .chip .ct{font-size:11.5px;color:#7a5200;font-weight:700;white-space:nowrap;}
+  /* calendar */
+  .calnav{display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px;font-weight:800;margin:8px 0 12px;}
+  .calnav span{color:var(--faint);font-size:16px;}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;}
+  .cwd{font-size:9.5px;color:var(--faint);font-weight:700;padding:3px 0;}
+  .cd{font-size:11.5px;padding:6px 0 2px;border-radius:9px;color:var(--ink);}
+  .cd.today{background:var(--primary);color:#fff;font-weight:800;}
+  .cd.mute{color:#D2D6DE;}
+  .cd .dt{display:flex;gap:2px;justify-content:center;height:6px;margin-top:1px;}
+  .cd .dt i{width:4px;height:4px;border-radius:50%;}
+  .cd .dt i.r{background:var(--primary);} .cd .dt i.m{background:#C2C6CF;}
+  .cd.today .dt i{background:#fff;}
+  .legend{display:flex;gap:14px;justify-content:center;font-size:10px;color:var(--sub);margin:13px 0;}
+  .legend span{display:flex;align-items:center;gap:5px;} .legend i{width:7px;height:7px;border-radius:50%;}
+  .dayhead{font-size:13px;font-weight:800;margin:4px 2px 9px;}
+  .ev2{display:flex;gap:10px;align-items:stretch;padding:9px 2px;border-bottom:1px solid var(--line);}
+  .ev2 .ebar{width:3px;border-radius:2px;flex:0 0 auto;}
+  .ev2 .ebar.r{background:var(--primary);} .ev2 .ebar.m{background:#C2C6CF;}
+  .ev2 .et{font-size:11.5px;font-weight:800;color:var(--sub);width:42px;flex:0 0 auto;padding-top:1px;}
+  .ev2 .ed{flex:1;}
+  .ev2 .en{font-size:13px;font-weight:700;}
+  .ev2 .es{font-size:11px;color:var(--sub);margin-top:2px;}
+  .brk{display:inline-block;background:var(--primary-soft);color:var(--primary);font-size:9px;font-weight:800;border-radius:5px;padding:1px 5px;margin-left:4px;}
+  /* save fields */
+  .field{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);}
+  .field .fk{font-size:11.5px;color:var(--sub);}
+  .field .fv{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;}
+  .field .pen{font-size:11px;}
+  /* detection notif */
+  .notif{background:#fff;border-radius:18px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.16);}
+  .notif-h{font-size:11px;color:var(--primary);font-weight:800;}
+  .notif-t{font-size:15px;font-weight:800;margin-top:8px;}
+  .notif-d{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5;}
+  .notif-e{background:#F6F7F9;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;margin-top:11px;}
+  .notif-actions{display:flex;gap:9px;margin-top:13px;}
+  .notif-actions .na{flex:1;text-align:center;border-radius:10px;padding:10px;font-size:12.5px;font-weight:700;}
+  .na.pri{background:var(--primary);color:#fff;} .na.sec{background:#F1F2F6;color:var(--sub);}
+
+  /* people list */
+  .prow{display:flex;align-items:center;gap:11px;padding:10px 3px;border-bottom:1px solid var(--line);}
+  .prow .pi{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto;}
+  .prow .pt{flex:1;}
+  .prow .pa{font-size:13px;font-weight:700;}
+  .prow .pa .est{font-size:10px;color:var(--faint);font-weight:600;margin-left:3px;}
+  .prow .pb{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .grp{font-size:10.5px;font-weight:800;color:var(--faint);margin:13px 2px 6px;letter-spacing:.3px;}
+
+  /* person detail */
+  .phead{text-align:center;padding:12px 0 4px;}
+  .phead .pc{width:56px;height:56px;border-radius:50%;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 8px;}
+  .phead .pn{font-size:16px;font-weight:800;}
+  .phead .pp{font-size:11.5px;color:var(--sub);margin-top:3px;}
+  .toolbar{display:flex;gap:7px;margin:13px 0 14px;}
+  .toolbar .tb{flex:1;text-align:center;background:var(--primary-soft);color:var(--primary);border-radius:10px;padding:8px 0;font-size:10.5px;font-weight:700;}
+  .tl{position:relative;padding-left:16px;margin-top:4px;}
+  .tl .ev{position:relative;margin-bottom:13px;}
+  .tl .ev::before{content:"";position:absolute;left:-16px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--primary);}
+  .tl .ev::after{content:"";position:absolute;left:-12.5px;top:11px;bottom:-13px;width:1px;background:var(--line);}
+  .tl .ev:last-child::after{display:none;}
+  .tl .d{font-size:10.5px;color:var(--faint);font-weight:700;}
+  .tl .x{font-size:12.5px;margin-top:2px;}
+
+  /* call */
+  .call{background:linear-gradient(180deg,#1C1E2A,#2A2D3E);color:#fff;height:100%;display:flex;flex-direction:column;padding:30px 20px 22px;text-align:center;}
+  .call .rel{font-size:24px;font-weight:800;margin-top:26px;}
+  .call .num{font-size:13px;color:#AEB4C2;margin-top:5px;}
+  .call .mc{background:rgba(255,255,255,.10);border-radius:15px;padding:14px;margin-top:24px;text-align:left;}
+  .call .mc .l{display:flex;align-items:center;gap:7px;font-size:12.5px;margin-bottom:6px;color:#E6E9F0;}
+  .call .mc .kw{font-size:12.5px;color:#fff;font-weight:600;margin-top:3px;}
+  .call .vd{display:flex;align-items:center;gap:6px;justify-content:center;margin-top:auto;margin-bottom:16px;font-size:12.5px;font-weight:700;}
+  .call .vd.ok{color:#7BE2A0;}
+  .call .vd.warn{color:#F2C879;}
+  .call .vd.danger{color:#F2867D;}
+  .call .acts{display:flex;gap:36px;justify-content:center;margin-bottom:4px;}
+  .call .ca{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#cfd3dd;}
+  .call .cb{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .call .cb.acc{background:#15A34A;} .call .cb.dec{background:#DC2626;}
+
+  /* 정리함 inbox */
+  .caption{background:var(--primary-soft);color:var(--primary);border-radius:11px;padding:11px 12px;font-size:11.5px;font-weight:600;line-height:1.5;margin:6px 0 12px;}
+  .seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:11px;}
+  .seg .s{flex:0 0 auto;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;background:#F1F2F6;color:var(--sub);}
+  .seg .s.on{background:var(--primary);color:#fff;}
+  .found{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line);}
+  .found .fi{width:36px;height:36px;border-radius:11px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto;}
+  .found .ft{flex:1;}
+  .found .fa{font-size:12.5px;font-weight:700;}
+  .found .fb{font-size:11px;color:var(--sub);margin-top:2px;}
+  .fadd{background:var(--primary);color:#fff;border-radius:8px;padding:6px 10px;font-size:10.5px;font-weight:700;flex:0 0 auto;}
+
+  /* sheet (save proposal) */
+  .sheetwrap{height:100%;background:rgba(20,22,30,.4);display:flex;align-items:flex-end;}
+  .sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;padding:20px 18px 18px;}
+  .sheet .grab{width:38px;height:4px;border-radius:2px;background:#DDE0E6;margin:0 auto 16px;}
+  .sheet .sh-t{font-size:16px;font-weight:800;text-align:center;}
+  .sheet .sh-row{display:flex;gap:10px;align-items:center;margin-top:14px;background:#F6F7F9;border-radius:13px;padding:13px;}
+  .sheet .sh-ic{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:19px;}
+  .sheet .sh-actions{display:flex;gap:9px;margin-top:16px;}
+  .sheet .sh-actions .b{flex:1;text-align:center;border-radius:12px;padding:13px;font-size:13.5px;font-weight:700;}
+  .sheet .b.pri{background:var(--primary);color:#fff;} .sheet .b.sec{background:#F1F2F6;color:var(--sub);}
+
+  /* 택배 steps */
+  .steps{margin-top:6px;}
+  .step{display:flex;gap:11px;align-items:flex-start;}
+  .step .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:2px;flex:0 0 auto;background:#fff;}
+  .step.done .dot{background:var(--primary);border-color:var(--primary);}
+  .step.now .dot{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);}
+  .step .bar{width:2px;height:26px;background:var(--line);margin:1px 0 0 6px;}
+  .step.done .bar{background:var(--primary);}
+  .step .lbl{font-size:12.5px;font-weight:700;margin-top:-1px;}
+  .step .tm{font-size:10.5px;color:var(--faint);}
+  .step.pending .lbl{color:var(--faint);font-weight:600;}
+
+  /* privacy toggles */
+  .tgl{display:flex;align-items:center;justify-content:space-between;padding:13px;border:1px solid var(--line);border-radius:13px;margin-bottom:10px;}
+  .tgl .tt{font-size:13px;font-weight:700;} .tgl .td{font-size:11px;color:var(--sub);margin-top:2px;}
+  .sw{width:42px;height:25px;border-radius:99px;background:var(--primary);position:relative;flex:0 0 auto;}
+  .sw::after{content:"";position:absolute;top:2.5px;right:2.5px;width:20px;height:20px;border-radius:50%;background:#fff;}
+  .sw.off{background:#D5D8DF;} .sw.off::after{right:auto;left:2.5px;}
+  .listrow{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line);font-size:12.5px;}
+  .listrow .del{font-size:11px;color:var(--red);font-weight:700;}
+</style>
+</head>
+<body>
+<h1 class="page">리콜 (Recall) — 전체 화면 시안</h1>
+<p class="psub">지금 기획한 화면 전부 · "사람 축"이 볼륨의 핵심이에요</p>
+
+<!-- ============ 진입 ============ -->
+<div class="grouphead">① 진입 · 신뢰</div>
+<div class="row">
+  <div class="col">
+    <div class="label"><span class="n">1</span>온보딩 · 권한/프라이버시</div>
+    <div class="phone"><div class="ob">
+      <div class="ic">🔒</div>
+      <div class="t">리콜이 문자를 읽어<br>약속을 챙겨드려요</div>
+      <div class="d">택배·예약·약속 문자를 찾아<br>"오늘 챙길 것"으로 정리해요.</div>
+      <div class="priv">🔒 문자 내용을 서버로 보내지 않아요.<br>내 폰 안에서만 분석해요.</div>
+      <div class="cta">시작하기</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ 오늘(홈) ============ -->
+<div class="grouphead">② 오늘 (홈)</div>
+<div class="row">
+  <div class="col">
+    <div class="label"><span class="n">2</span>홈 — 오늘</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="ghead">
+          <div class="g1">좋은 아침이에요 👋</div>
+          <div class="g2">6월 20일 토요일</div>
+        </div>
+
+        <div class="hero2">
+          <div class="hlabel">다가오는 약속</div>
+          <div class="hmain">
+            <div class="hic">🏋</div>
+            <div><div class="htitle2">PT 체험 수업</div><div class="hsub2">헬스장 트레이너 · 2시간 뒤</div></div>
+            <div class="htime2">11:00</div>
+          </div>
+          <div class="htip">💡 트레이너가 "운동복 챙겨오세요"라고 했어요</div>
+        </div>
+
+        <div class="sec"><div class="st">챙길 것</div><div class="sa">3</div></div>
+        <div class="chips">
+          <div class="chip"><span class="ci">📵</span><span class="ct">부재중 · 헬스장</span></div>
+          <div class="chip"><span class="ci">💬</span><span class="ct">답장 안 함</span></div>
+          <div class="chip"><span class="ci">📅</span><span class="ct">저장 안 한 약속 2</span></div>
+        </div>
+
+        <div class="sec"><div class="st">오늘 일정</div><div class="sa">모두 보기</div></div>
+        <div class="appt"><div class="ai">🏥</div><div class="at"><div class="aa">스케일링</div><div class="ab">서울치과</div></div><div class="atime">15:30</div></div>
+
+        <div class="sec"><div class="st">택배</div></div>
+        <div class="appt"><div class="ai">📦</div><div class="at"><div class="aa">CJ대한통운</div><div class="ab">송장 1234-5678 · 오후 도착 예정</div></div><span class="fadd">추적</span></div>
+
+        <div class="search" style="margin-top:16px;">🔍 이 번호, 뭐였지?</div>
+      </div>
+      <div class="tab"><div class="t on"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">3</span>일정 상세 (약속+사람+대화)</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="htitle">PT 체험 수업</div>
+        <div class="hsub">6월 21일 (토) 오전 11:00 · ○○헬스장</div>
+        <div class="card"><div class="ctop">👤 누구와</div><div class="cbig">🏋 헬스장 트레이너 <span class="pill g">신뢰</span></div><div class="csm">010-1234-5678 · 연락처에 저장 안 함</div></div>
+        <div class="card"><div class="ctop">💬 대화 요약</div>
+          <div class="cmid">6/14부터 PT 상담을 시작해, 토요일 11시 체험으로 정했어요.</div>
+          <div class="quote">"토요일 오전 11시에 체험 가능하세요?"</div>
+          <div class="quote">"네 가능합니다! 운동복만 챙겨오세요 😊"</div>
+        </div>
+        <span class="btn">캘린더에 추가</span>
+        <span class="btn ghost" style="margin-left:6px;">이 사람 기록 보기</span>
+      </div>
+      <div class="tab"><div class="t on"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">4</span>캘린더 (기존 + 리콜 통합)</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="calnav"><span>‹</span>2026년 6월<span>›</span></div>
+        <div class="calgrid">
+          <div class="cwd">일</div><div class="cwd">월</div><div class="cwd">화</div><div class="cwd">수</div><div class="cwd">목</div><div class="cwd">금</div><div class="cwd">토</div>
+          <div class="cd mute"></div><div class="cd">1</div><div class="cd">2</div><div class="cd">3</div><div class="cd">4</div><div class="cd">5</div><div class="cd">6</div>
+          <div class="cd">7</div><div class="cd">8</div><div class="cd">9</div><div class="cd">10</div><div class="cd">11<div class="dt"><i class="m"></i></div></div><div class="cd">12</div><div class="cd">13</div>
+          <div class="cd">14</div><div class="cd">15</div><div class="cd">16</div><div class="cd">17</div><div class="cd">18<div class="dt"><i class="r"></i></div></div><div class="cd">19</div><div class="cd today">20<div class="dt"><i class="r"></i><i class="m"></i></div></div>
+          <div class="cd">21</div><div class="cd">22<div class="dt"><i class="m"></i></div></div><div class="cd">23</div><div class="cd">24</div><div class="cd">25<div class="dt"><i class="r"></i></div></div><div class="cd">26</div><div class="cd">27</div>
+          <div class="cd">28</div><div class="cd">29</div><div class="cd">30</div><div class="cd mute"></div><div class="cd mute"></div><div class="cd mute"></div><div class="cd mute"></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--primary);"></i>리콜이 찾은 일정</span><span><i style="background:#C2C6CF;"></i>내 일정</span></div>
+        <div class="dayhead">6월 20일 (토) · 오늘</div>
+        <div class="ev2"><div class="ebar r"></div><div class="et">11:00</div><div class="ed"><div class="en">PT 체험 수업 <span class="brk">리콜</span></div><div class="es">헬스장 트레이너 · 💡 운동복 챙기기</div></div></div>
+        <div class="ev2"><div class="ebar m"></div><div class="et">14:00</div><div class="ed"><div class="en">팀 회의</div><div class="es">내 일정</div></div></div>
+        <div class="ev2"><div class="ebar r"></div><div class="et">15:30</div><div class="ed"><div class="en">스케일링 <span class="brk">리콜</span></div><div class="es">서울치과</div></div></div>
+      </div>
+      <div class="tab"><div class="t"><span class="ic">🏠</span>오늘</div><div class="t on"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 사람 ============ -->
+<div class="grouphead">③ 사람 (← 볼륨·차별의 핵심)</div>
+<div class="row">
+  <div class="col">
+    <div class="label"><span class="n">4</span>사람 목록 (관계별)</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="htitle">사람</div>
+        <div class="search" style="margin:6px 0 4px;">🔍 이 번호, 뭐였지?</div>
+        <div class="grp">최근 연락</div>
+        <div class="prow"><div class="pi">🏋</div><div class="pt"><div class="pa">헬스장 트레이너 <span class="est">추정</span></div><div class="pb">3일 전 · PT 상담</div></div><span class="pill g">신뢰</span></div>
+        <div class="prow"><div class="pi">🏥</div><div class="pt"><div class="pa">서울치과</div><div class="pb">5일 전 · 스케일링 예약</div></div><span class="pill g">신뢰</span></div>
+        <div class="prow"><div class="pi">📦</div><div class="pt"><div class="pa">택배기사 <span class="est">추정</span></div><div class="pb">어제 · 배송 문자</div></div></div>
+        <div class="grp">자주 연락</div>
+        <div class="prow"><div class="pi">🥕</div><div class="pt"><div class="pa">당근 이웃 <span class="est">모니터 거래</span></div><div class="pb">1주 전 · 직거래 약속</div></div></div>
+        <div class="prow"><div class="pi">🍜</div><div class="pt"><div class="pa">단골 식당</div><div class="pb">2주 전 · 예약 확인</div></div></div>
+      </div>
+      <div class="tab"><div class="t"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t on"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">5</span>사람 상세 · 약속 기록 ⭐</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="phead"><div class="pc">🏋</div><div class="pn">헬스장 트레이너 <span style="font-size:12px;color:var(--sub);">추정</span></div><div class="pp">010-1234-5678 · 저장 안 함</div></div>
+        <div class="toolbar"><div class="tb">✏️ 수정</div><div class="tb">📝 메모</div><div class="tb">🗑 삭제</div></div>
+        <div class="card" style="padding:11px 13px;"><div class="ctop">💬 최근 무슨 얘기</div><div class="cmid">6/18 PT 시간 조율 · 토 11시 체험 예정</div></div>
+        <div class="card" style="background:var(--primary-soft);border:none;"><div class="ctop" style="color:var(--primary);">📅 다가오는 약속</div><div class="cbig">PT 체험 · 6/21 오전 11시</div></div>
+        <div class="grp" style="margin-top:14px;">지난 기록</div>
+        <div class="tl">
+          <div class="ev"><div class="d">6/18 · 문자</div><div class="x">"토요일 11시 체험 가능하세요?"</div></div>
+          <div class="ev"><div class="d">6/14 · 문자</div><div class="x">PT 상담 시작</div></div>
+          <div class="ev"><div class="d">어제 · 통화</div><div class="x">부재중 (32초)</div></div>
+        </div>
+        <div class="card" style="margin-top:6px;"><div class="ctop">📞 전화 오면 이렇게 안내돼요</div><div class="csm">"PT 예약 관련 연락일 수 있어요"</div></div>
+      </div>
+      <div class="tab"><div class="t"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t on"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 전화 ============ -->
+<div class="grouphead">④ 전화 (킬러 모먼트)</div>
+<div class="row">
+  <div class="col">
+    <div class="label"><span class="n">6</span>전화 올 때 — 아는 번호</div>
+    <div class="phone"><div class="call">
+      <div class="rel">🏋 헬스장 <span style="font-size:14px;color:#AEB4C2;font-weight:600;">추정</span></div>
+      <div class="num">010-1234-5678</div>
+      <div class="mc"><div class="l">🟢 <b>최근 연락 있음</b></div><div class="l">💬 3일 전 · 문자 2건</div><div class="kw">"PT 상담 · 체험 수업 · 토요일"</div></div>
+      <div class="vd ok">✓ 받아도 될 가능성이 높아요</div>
+      <div class="acts"><div class="ca"><div class="cb dec">✕</div>거절</div><div class="ca"><div class="cb acc">📞</div>받기</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">7</span>전화 올 때 — 처음 번호</div>
+    <div class="phone"><div class="call">
+      <div class="rel">❓ 처음 보는 번호</div>
+      <div class="num">010-9999-0000</div>
+      <div class="mc"><div class="l">⚪ 통화·문자 기록 없음</div><div class="kw" style="color:#F2C879;">처음 연락 오는 번호예요</div></div>
+      <div class="vd warn">⚠ 개인정보·금전 요구에 주의하세요</div>
+      <div class="acts"><div class="ca"><div class="cb dec">✕</div>거절</div><div class="ca"><div class="cb acc">📞</div>받기</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">8</span>전화 올 때 — 위험 번호</div>
+    <div class="phone"><div class="call">
+      <div class="rel">🔴 위험 가능성</div>
+      <div class="num">010-0000-1234</div>
+      <div class="mc"><div class="l">🚨 스팸 신고 이력 있음</div><div class="kw" style="color:#F2867D;">최근 연락 없음 · 의심 번호</div></div>
+      <div class="vd danger">⚠ 금전·개인정보 요구에 주의하세요</div>
+      <div class="acts"><div class="ca"><div class="cb dec">✕</div>거절</div><div class="ca"><div class="cb acc" style="opacity:.5;">📞</div>받기</div></div>
+    </div></div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">9</span>부재중 — "누구였지?"</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="htitle">부재중</div>
+        <div class="hsub">어제 오후 6시 32분</div>
+        <div class="card" style="background:var(--primary-soft);border:none;"><div class="cbig" style="color:var(--primary);">🏋 헬스장 트레이너 (추정)</div><div class="csm">010-1234-5678</div></div>
+        <div class="card"><div class="ctop">🤖 리콜이 알려드려요</div><div class="cmid">3일 전 <b>PT 상담</b> 문자를 주고받았어요.<br><b>체험 예약 확인</b> 전화일 수 있어요.</div><div style="margin-top:9px;"><span class="pill g">받아도 되는 번호</span></div></div>
+        <div class="card"><div class="ctop">어떻게 할까요?</div><span class="btn">문자 답장</span><span class="btn ghost" style="margin-left:6px;">다시 전화</span></div>
+      </div>
+      <div class="tab"><div class="t"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t on"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 정리함 ============ -->
+<div class="grouphead">⑤ 정리함 (찾은 것 확인)</div>
+<div class="row">
+  <div class="col">
+    <div class="label"><span class="n">10</span>정리함 — 리콜이 찾은 것</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="htitle">정리함</div>
+        <div class="caption">📨 문자에서 찾은 약속·예약·택배예요.<br>확인한 것만 일정에 추가돼요.</div>
+        <div class="seg"><div class="s on">전체</div><div class="s">📅 일정</div><div class="s">📦 택배</div></div>
+        <div class="found"><div class="fi">🏋</div><div class="ft"><div class="fa">PT 체험 · 토 11시</div><div class="fb">헬스장 트레이너 문자에서</div></div><span class="fadd">추가</span></div>
+        <div class="found"><div class="fi">🏥</div><div class="ft"><div class="fa">스케일링 · 6/20 15:30</div><div class="fb">서울치과 문자에서</div></div><span class="fadd">추가</span></div>
+        <div class="found"><div class="fi">📦</div><div class="ft"><div class="fa">CJ대한통운 배송중</div><div class="fb">오늘 도착 예정</div></div><span class="fadd">추적</span></div>
+        <div style="text-align:center;font-size:11px;color:var(--faint);margin-top:12px;">⌄ 광고 23건은 숨겼어요</div>
+      </div>
+      <div class="tab"><div class="t"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t on"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">11a</span>약속 감지 (문자 분석 직후)</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr" style="background:#E8EAEF;display:flex;flex-direction:column;justify-content:center;">
+        <div class="notif">
+          <div class="notif-h">🟣 리콜 · 지금</div>
+          <div class="notif-t">📅 약속을 찾았어요</div>
+          <div class="notif-d">헬스장 트레이너와의 문자에서<br>약속으로 보이는 내용을 발견했어요.</div>
+          <div class="notif-e">PT 체험 · 6/21 (토) 11:00</div>
+          <div class="notif-actions"><span class="na sec">나중에</span><span class="na pri">확인하고 추가</span></div>
+        </div>
+      </div>
+      <div class="tab"><div class="t"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t on"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">11b</span>약속 저장 (수정 가능)</div>
+    <div class="phone">
+      <div class="sb" style="color:#fff;background:#2A2D3E;"><span>9:41</span><span>● ● ●</span></div>
+      <div class="sheetwrap">
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="sh-t">약속을 찾았어요</div>
+          <div style="text-align:center;font-size:11.5px;color:var(--sub);margin-top:5px;">리콜이 이렇게 이해했어요 · 수정할 수 있어요</div>
+          <div class="field"><span class="fk">제목</span><span class="fv">PT 체험 수업 <span class="pen">✏️</span></span></div>
+          <div class="field"><span class="fk">날짜</span><span class="fv">6월 21일 (토) <span class="pen">✏️</span></span></div>
+          <div class="field"><span class="fk">시간</span><span class="fv">오전 11:00 <span class="pen">✏️</span></span></div>
+          <div class="field"><span class="fk">장소</span><span class="fv">○○헬스장 <span class="pen">✏️</span></span></div>
+          <div class="field" style="border:none;"><span class="fk">사람</span><span class="fv">🏋 헬스장 트레이너</span></div>
+          <div class="quote" style="margin-top:6px;">📩 근거: "토요일 오전 11시 체험 가능합니다"</div>
+          <div class="sh-actions"><div class="b sec">취소</div><div class="b pri">일정에 추가</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label"><span class="n">12</span>택배 상세 (추적)</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="htitle">CJ대한통운</div>
+        <div class="hsub">송장 1234-5678-9012 · 오늘 도착 예정</div>
+        <div class="card">
+          <div class="steps">
+            <div class="step done"><div class="dot"></div><div><div class="lbl">상품 인수</div><div class="tm">6/18 14:20</div></div></div>
+            <div class="step done"><div class="bar" style="margin-left:6px;"></div></div>
+            <div class="step done"><div class="dot"></div><div><div class="lbl">간선 상차</div><div class="tm">6/19 02:10</div></div></div>
+            <div class="step now"><div class="bar"></div></div>
+            <div class="step now"><div class="dot"></div><div><div class="lbl">배송 출발</div><div class="tm">오늘 08:40</div></div></div>
+            <div class="step pending"><div class="bar"></div></div>
+            <div class="step pending"><div class="dot"></div><div><div class="lbl">배송 완료</div><div class="tm">예정</div></div></div>
+          </div>
+        </div>
+        <div class="card"><div class="ctop">🚚 배송기사 연락처</div><div class="cbig">김기사 · 010-2222-3333</div><span class="btn">전화</span><span class="btn ghost" style="margin-left:6px;">문자</span></div>
+      </div>
+      <div class="tab"><div class="t"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t on"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 설정 ============ -->
+<div class="grouphead">⑥ 설정 · 프라이버시</div>
+<div class="row">
+  <div class="col">
+    <div class="label"><span class="n">13</span>프라이버시 센터</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+      <div class="scr">
+        <div class="htitle">프라이버시</div>
+        <div class="caption" style="background:var(--green-soft);color:var(--green);">🔒 문자는 내 폰 안에서만 분석해요.<br>서버로 보내지 않아요.</div>
+        <div class="tgl"><div><div class="tt">문자 분석</div><div class="td">약속·택배 찾기</div></div><div class="sw"></div></div>
+        <div class="tgl"><div><div class="tt">자동 분류</div><div class="td">사람·관계 정리</div></div><div class="sw"></div></div>
+        <div class="grp" style="margin-top:8px;">데이터 관리</div>
+        <div class="listrow"><span>문자 접근 권한</span><span style="color:var(--sub);">허용됨 ›</span></div>
+        <div class="listrow"><span>분석된 데이터 내보내기</span><span style="color:var(--sub);">›</span></div>
+        <div class="listrow" style="color:var(--red);font-weight:700;border:none;margin-top:8px;justify-content:center;">모든 기억 삭제</div>
+      </div>
+      <div class="tab"><div class="t"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

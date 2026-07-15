@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리콜 — 와이어프레임</title>
+<style>
+  :root{ --ink:#3A3F47; --line:#DDE0E5; --box:#EDEFF2; --fill:#D9DCE1; --fill2:#C7CBD2; --lbl:#AEB3BB; }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;background:#F4F5F7;color:var(--ink);padding:36px 20px 70px;}
+  h1{font-size:22px;font-weight:800;text-align:center;}
+  p.sub{text-align:center;color:#8A9099;font-size:13px;margin:6px 0 30px;}
+  .grouphead{font-size:13px;font-weight:800;color:#8A9099;margin:30px 8px 14px;border-left:3px solid #C7CBD2;padding-left:9px;}
+  .row{display:flex;gap:26px;flex-wrap:wrap;}
+  .col{display:flex;flex-direction:column;gap:9px;align-items:center;}
+  .label{font-size:12px;font-weight:700;color:#6B7280;}
+
+  .phone{width:280px;height:580px;background:#fff;border:1.5px solid #CDD1D7;border-radius:30px;overflow:hidden;display:flex;flex-direction:column;}
+  .sb{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex:0 0 auto;}
+  .sb i{display:block;height:6px;width:30px;border-radius:3px;background:var(--fill);}
+  .scr{flex:1;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+  .tab{flex:0 0 auto;height:46px;border-top:1.5px solid var(--line);display:flex;}
+  .tab d{flex:1;display:flex;align-items:center;justify-content:center;}
+  .tab d::before{content:"";width:18px;height:18px;border-radius:6px;background:var(--fill);}
+
+  /* primitives */
+  .bar{height:9px;border-radius:5px;background:var(--fill);}
+  .bar.h{height:13px;background:var(--fill2);}
+  .box{background:var(--box);border:1.5px solid var(--line);border-radius:12px;}
+  .circ{border-radius:50%;background:var(--fill);flex:0 0 auto;}
+  .sq{border-radius:9px;background:var(--fill);flex:0 0 auto;}
+  .btn{background:var(--fill2);border-radius:10px;height:40px;}
+  .pill{height:20px;border-radius:11px;background:var(--fill);}
+  .lbl{font-size:9px;color:var(--lbl);font-weight:700;letter-spacing:.3px;}
+  .rowf{display:flex;align-items:center;gap:9px;}
+  .colf{display:flex;flex-direction:column;gap:6px;}
+  .center{align-items:center;text-align:center;}
+  .grow{flex:1;}
+  .note{font-size:8.5px;color:#C2C6CD;text-align:center;}
+</style>
+</head>
+<body>
+<h1>리콜 — 와이어프레임 (lo-fi)</h1>
+<p class="sub">순수 구조 · 회색 박스로 레이아웃·위계만 · 구성 수정용</p>
+
+<!-- 진입 / 홈 -->
+<div class="grouphead">① 진입 · 홈</div>
+<div class="row">
+
+  <div class="col">
+    <div class="label">01 온보딩</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr center" style="justify-content:space-between;padding:34px 22px">
+        <div class="colf center" style="gap:14px;margin-top:20px">
+          <div class="circ" style="width:64px;height:64px"></div>
+          <div class="bar h" style="width:150px"></div>
+          <div class="bar" style="width:180px"></div>
+          <div class="bar" style="width:120px"></div>
+        </div>
+        <div class="colf" style="width:100%;gap:12px">
+          <div class="box" style="height:64px;padding:12px"><div class="colf"><div class="bar" style="width:80%"></div><div class="bar" style="width:60%"></div></div></div>
+          <div class="btn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label">02 홈 (글랜스)</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr">
+        <div class="rowf"><div class="sq" style="width:26px;height:26px"></div><div class="bar h" style="width:46px"></div></div>
+        <div class="bar h" style="width:150px;margin-top:4px"></div>
+        <div class="bar" style="width:185px"></div>
+        <div class="lbl">▼ 확인할 것 (진입 배너)</div>
+        <div class="box" style="height:54px;padding:11px;background:#E3E5EA"><div class="rowf"><div class="sq" style="width:32px;height:32px"></div><div class="colf grow"><div class="bar" style="width:70%"></div><div class="bar" style="width:50%"></div></div><div class="bar" style="width:8px;height:14px"></div></div></div>
+        <div class="lbl">▼ 오늘 일정 (리스트)</div>
+        <div class="box" style="height:50px;padding:9px"><div class="rowf"><div class="sq" style="width:30px;height:30px"></div><div class="colf grow"><div class="bar" style="width:60%"></div><div class="bar" style="width:40%"></div></div><div class="bar" style="width:32px"></div></div></div>
+        <div class="box" style="height:50px;padding:9px"><div class="rowf"><div class="sq" style="width:30px;height:30px"></div><div class="colf grow"><div class="bar" style="width:55%"></div><div class="bar" style="width:38%"></div></div><div class="bar" style="width:32px"></div></div></div>
+        <div class="lbl">▼ 택배</div>
+        <div class="box" style="height:50px;padding:9px"><div class="rowf"><div class="sq" style="width:30px;height:30px"></div><div class="colf grow"><div class="bar" style="width:50%"></div><div class="bar" style="width:60%"></div></div><div class="pill" style="width:34px"></div></div></div>
+        <div class="box" style="height:38px"></div>
+      </div>
+      <div class="tab"><d></d><d></d><d></d><d></d></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label">03 정리 덱 (스와이프)</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr">
+        <div class="rowf"><div class="bar" style="width:14px;height:14px"></div><div class="bar h" style="width:70px"></div></div>
+        <div class="bar" style="width:160px"></div>
+        <div class="note" style="text-align:left">↓ 겹친 카드 (밀기/탭)</div>
+        <div style="position:relative;height:300px;margin-top:8px">
+          <div class="box" style="position:absolute;left:14px;right:14px;top:0;height:18px;background:#E0E2E7"></div>
+          <div class="box" style="position:absolute;left:7px;right:7px;top:9px;height:18px;background:#DBDEE3"></div>
+          <div class="box" style="position:absolute;left:0;right:0;top:18px;height:250px;background:#E3E5EA;padding:18px">
+            <div class="rowf"><div class="sq" style="width:38px;height:38px"></div><div class="bar" style="width:80px"></div></div>
+            <div class="colf" style="margin-top:90px;gap:8px"><div class="bar h" style="width:150px"></div><div class="bar" style="width:110px"></div></div>
+            <div class="rowf" style="margin-top:24px;justify-content:space-between"><div class="bar" style="width:80px"></div><div class="pill" style="width:60px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 상세 / 캘린더 -->
+<div class="grouphead">② 상세 · 캘린더</div>
+<div class="row">
+
+  <div class="col">
+    <div class="label">04 일정 상세 (바텀시트)</div>
+    <div class="phone" style="position:relative">
+      <div class="scr" style="opacity:.4"><div class="bar h" style="width:80px"></div><div class="box grow"></div></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);border-radius:18px 18px 0 0;padding:14px 16px 18px;height:80%">
+        <div class="bar" style="width:36px;height:4px;margin:0 auto 14px"></div>
+        <div class="colf">
+          <div class="sq" style="width:48px;height:48px"></div>
+          <div class="bar h" style="width:140px;margin-top:6px"></div>
+          <div class="bar" style="width:100px"></div>
+          <div class="lbl" style="margin-top:8px">누구와</div>
+          <div class="box" style="height:46px"></div>
+          <div class="lbl">관련 문자</div>
+          <div class="box" style="height:44px"></div>
+          <div class="lbl">준비물</div>
+          <div class="pill" style="width:120px"></div>
+        </div>
+        <div class="rowf" style="margin-top:18px;gap:8px"><div class="btn grow"></div><div class="btn" style="width:46px"></div><div class="btn grow"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label">05 캘린더 (통합)</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr">
+        <div class="bar h" style="width:100px;margin:0 auto"></div>
+        <div class="rowf" style="justify-content:space-between;margin-top:4px">
+          <div class="bar" style="width:20px"></div><div class="bar" style="width:20px"></div><div class="bar" style="width:20px"></div><div class="bar" style="width:20px"></div><div class="bar" style="width:20px"></div><div class="bar" style="width:20px"></div><div class="bar" style="width:20px"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">
+          <!-- 35 cells -->
+          <div class="sq" style="height:24px;opacity:.5"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div>
+          <div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div>
+          <div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px;background:#B7BBC3"></div>
+          <div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div><div class="sq" style="height:24px"></div>
+        </div>
+        <div class="rowf center" style="justify-content:center;gap:14px;margin-top:4px"><div class="rowf" style="gap:5px"><div class="circ" style="width:7px;height:7px"></div><div class="bar" style="width:50px"></div></div><div class="rowf" style="gap:5px"><div class="circ" style="width:7px;height:7px;background:#C7CBD2"></div><div class="bar" style="width:36px"></div></div></div>
+        <div class="lbl">오늘 · 일정 리스트</div>
+        <div class="box" style="height:42px;padding:8px"><div class="rowf"><div class="bar" style="width:32px"></div><div class="colf grow"><div class="bar" style="width:60%"></div></div></div></div>
+        <div class="box" style="height:42px;padding:8px"><div class="rowf"><div class="bar" style="width:32px"></div><div class="colf grow"><div class="bar" style="width:50%"></div></div></div></div>
+      </div>
+      <div class="tab"><d></d><d></d><d></d><d></d></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 사람 -->
+<div class="grouphead">③ 사람 (차별 화면)</div>
+<div class="row">
+
+  <div class="col">
+    <div class="label">06 사람 목록</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr">
+        <div class="bar h" style="width:50px"></div>
+        <div class="box" style="height:40px"></div>
+        <div class="lbl">최근 연락</div>
+        <div class="rowf"><div class="circ" style="width:38px;height:38px"></div><div class="colf grow"><div class="bar" style="width:60%"></div><div class="bar" style="width:45%"></div></div><div class="pill" style="width:30px"></div></div>
+        <div class="rowf"><div class="circ" style="width:38px;height:38px"></div><div class="colf grow"><div class="bar" style="width:55%"></div><div class="bar" style="width:50%"></div></div><div class="pill" style="width:30px"></div></div>
+        <div class="rowf"><div class="circ" style="width:38px;height:38px"></div><div class="colf grow"><div class="bar" style="width:50%"></div><div class="bar" style="width:42%"></div></div></div>
+        <div class="lbl">자주 연락</div>
+        <div class="rowf"><div class="circ" style="width:38px;height:38px"></div><div class="colf grow"><div class="bar" style="width:65%"></div><div class="bar" style="width:40%"></div></div></div>
+        <div class="rowf"><div class="circ" style="width:38px;height:38px"></div><div class="colf grow"><div class="bar" style="width:48%"></div><div class="bar" style="width:52%"></div></div></div>
+      </div>
+      <div class="tab"><d></d><d></d><d></d><d></d></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label">07 사람 상세 ⭐</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr">
+        <div class="colf center" style="gap:6px"><div class="circ" style="width:54px;height:54px"></div><div class="bar h" style="width:120px"></div><div class="bar" style="width:150px"></div></div>
+        <div class="rowf" style="gap:7px"><div class="box grow" style="height:34px"></div><div class="box grow" style="height:34px"></div><div class="box grow" style="height:34px"></div></div>
+        <div class="lbl">어떤 사이인지 (요약)</div>
+        <div class="box" style="height:64px;padding:10px;background:#E3E5EA"><div class="colf"><div class="bar" style="width:90%"></div><div class="bar" style="width:75%"></div></div></div>
+        <div class="lbl">우리의 약속 (히스토리)</div>
+        <div class="rowf"><div class="sq" style="width:16px;height:16px"></div><div class="colf grow"><div class="bar" style="width:60%"></div><div class="bar" style="width:40%"></div></div></div>
+        <div class="rowf"><div class="sq" style="width:16px;height:16px"></div><div class="colf grow"><div class="bar" style="width:50%"></div></div></div>
+        <div class="lbl">기억해둘 것 (준비물·선호)</div>
+        <div class="rowf"><div class="circ" style="width:14px;height:14px"></div><div class="bar" style="width:55%"></div></div>
+        <div class="rowf"><div class="circ" style="width:14px;height:14px"></div><div class="bar" style="width:48%"></div></div>
+      </div>
+      <div class="tab"><d></d><d></d><d></d><d></d></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 전화 / 정리 / 설정 -->
+<div class="grouphead">④ 전화 · 정리함 · 설정</div>
+<div class="row">
+
+  <div class="col">
+    <div class="label">08 전화 수신</div>
+    <div class="phone" style="background:#F0F1F3"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr center" style="justify-content:space-between;padding:30px 20px">
+        <div class="colf center" style="gap:8px;margin-top:24px"><div class="circ" style="width:60px;height:60px"></div><div class="bar h" style="width:130px"></div><div class="bar" style="width:100px"></div></div>
+        <div class="box" style="width:100%;height:70px;padding:12px"><div class="colf"><div class="bar" style="width:70%"></div><div class="bar" style="width:85%"></div></div></div>
+        <div class="bar" style="width:140px"></div>
+        <div class="rowf" style="gap:40px;margin-bottom:14px"><div class="circ" style="width:54px;height:54px;background:#C7CBD2"></div><div class="circ" style="width:54px;height:54px;background:#C7CBD2"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label">09 부재중</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr">
+        <div class="bar h" style="width:70px"></div><div class="bar" style="width:120px"></div>
+        <div class="lbl">상대</div>
+        <div class="box" style="height:54px;padding:11px;background:#E3E5EA"><div class="colf"><div class="bar" style="width:60%"></div><div class="bar" style="width:45%"></div></div></div>
+        <div class="lbl">AI 분석</div>
+        <div class="box" style="height:78px;padding:11px"><div class="colf"><div class="bar" style="width:90%"></div><div class="bar" style="width:80%"></div><div class="pill" style="width:70px;margin-top:4px"></div></div></div>
+        <div class="lbl">행동</div>
+        <div class="rowf" style="gap:8px"><div class="btn grow"></div><div class="btn grow"></div></div>
+      </div>
+      <div class="tab"><d></d><d></d><d></d><d></d></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label">10 정리함</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr">
+        <div class="bar h" style="width:60px"></div>
+        <div class="box" style="height:44px;padding:10px;background:#E3E5EA"><div class="colf"><div class="bar" style="width:85%"></div><div class="bar" style="width:60%"></div></div></div>
+        <div class="rowf" style="gap:6px"><div class="pill" style="width:40px"></div><div class="pill" style="width:46px"></div><div class="pill" style="width:42px"></div></div>
+        <div class="rowf"><div class="sq" style="width:34px;height:34px"></div><div class="colf grow"><div class="bar" style="width:60%"></div><div class="bar" style="width:45%"></div></div><div class="pill" style="width:34px;background:#C7CBD2"></div></div>
+        <div class="rowf"><div class="sq" style="width:34px;height:34px"></div><div class="colf grow"><div class="bar" style="width:55%"></div><div class="bar" style="width:50%"></div></div><div class="pill" style="width:34px;background:#C7CBD2"></div></div>
+        <div class="rowf"><div class="sq" style="width:34px;height:34px"></div><div class="colf grow"><div class="bar" style="width:50%"></div><div class="bar" style="width:40%"></div></div><div class="pill" style="width:34px;background:#C7CBD2"></div></div>
+      </div>
+      <div class="tab"><d></d><d></d><d></d><d></d></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label">11 프라이버시</div>
+    <div class="phone"><div class="sb"><i></i><i style="width:14px"></i></div>
+      <div class="scr">
+        <div class="bar h" style="width:70px"></div>
+        <div class="box" style="height:44px;padding:10px;background:#E3E5EA"><div class="colf"><div class="bar" style="width:80%"></div><div class="bar" style="width:60%"></div></div></div>
+        <div class="box" style="height:48px;padding:11px"><div class="rowf"><div class="colf grow"><div class="bar" style="width:40%"></div><div class="bar" style="width:55%"></div></div><div class="pill" style="width:40px;height:24px;background:#C7CBD2"></div></div></div>
+        <div class="box" style="height:48px;padding:11px"><div class="rowf"><div class="colf grow"><div class="bar" style="width:36%"></div><div class="bar" style="width:50%"></div></div><div class="pill" style="width:40px;height:24px;background:#C7CBD2"></div></div></div>
+        <div class="lbl">데이터 관리</div>
+        <div class="rowf" style="justify-content:space-between"><div class="bar" style="width:80px"></div><div class="bar" style="width:40px"></div></div>
+        <div class="rowf" style="justify-content:space-between"><div class="bar" style="width:100px"></div><div class="bar" style="width:14px"></div></div>
+        <div class="rowf" style="justify-content:center;margin-top:6px"><div class="bar" style="width:90px;background:#C7CBD2"></div></div>
+      </div>
+      <div class="tab"><d></d><d></d><d></d><d></d></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

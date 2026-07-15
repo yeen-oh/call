@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리콜 — 홈: 모티브 비교</title>
+<style>
+  :root{
+    --bg:#EEF0F4; --card:#FFFFFF; --line:#EAECF0; --ink:#16181D; --sub:#6B7280; --faint:#9AA1AC;
+    --primary:#4F46E5; --primary-soft:#EEF0FF; --green:#15A34A; --green-soft:#E7F6EC; --amber:#E08600; --amber-soft:#FDF3E2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;background:var(--bg);color:var(--ink);padding:40px 24px 80px;}
+  h1{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px;}
+  p.sub{text-align:center;color:var(--sub);font-size:14px;margin-bottom:38px;}
+  .row{display:flex;gap:70px;justify-content:center;flex-wrap:wrap;}
+  .col{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:310px;}
+  .label{font-size:15px;font-weight:800;}
+  .label .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-left:7px;}
+  .tag.a{background:var(--primary);color:#fff;} .tag.b{background:#F1F2F6;color:var(--sub);}
+  .cap{font-size:12.5px;color:var(--sub);line-height:1.7;text-align:left;} .cap b{color:var(--ink);}
+
+  .phone{width:300px;height:640px;background:var(--card);border-radius:38px;box-shadow:0 18px 50px rgba(20,24,40,.14);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;}
+  .sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:11px;font-weight:700;flex:0 0 auto;}
+  .scr{flex:1;overflow-y:auto;padding:6px 16px 16px;}
+  .tab{flex:0 0 auto;height:56px;border-top:1px solid var(--line);display:flex;}
+  .tab .t{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9.5px;color:var(--faint);}
+  .tab .t.on{color:var(--primary);font-weight:700;} .tab .t .ic{font-size:16px;}
+
+  /* brand mark */
+  .brandrow{display:flex;align-items:center;gap:8px;padding:10px 2px 6px;}
+  .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#4F46E5,#7C5CE6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;box-shadow:0 4px 12px rgba(79,70,229,.3);}
+  .bname{font-size:15px;font-weight:800;letter-spacing:-.3px;}
+
+  .ghead{padding:8px 2px 2px;}
+  .ghead .g1{font-size:21px;font-weight:800;letter-spacing:-.4px;}
+  .ghead .g2{font-size:12px;color:var(--sub);margin-top:5px;}
+
+  .hero{background:linear-gradient(135deg,#4F46E5,#7C5CE6);color:#fff;border-radius:20px;padding:16px;margin:14px 0 4px;box-shadow:0 12px 28px rgba(79,70,229,.30);}
+  .hero .hl{font-size:11px;font-weight:700;color:rgba(255,255,255,.78);}
+  .hero .hm{display:flex;align-items:center;gap:11px;margin-top:10px;}
+  .hero .hic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.20);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto;}
+  .hero .ht{font-size:17px;font-weight:800;} .hero .hs{font-size:11.5px;color:rgba(255,255,255,.82);margin-top:2px;}
+  .hero .htime{margin-left:auto;font-size:19px;font-weight:800;}
+  .hero .tip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border-radius:11px;padding:10px 12px;margin-top:13px;font-size:11.5px;line-height:1.4;}
+  .tip .vmark{width:22px;height:22px;border-radius:7px;background:#fff;color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;flex:0 0 auto;}
+
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 10px;}
+  .sec .st{font-size:14px;font-weight:800;} .sec .sa{font-size:11px;color:var(--primary);font-weight:700;}
+  .chips{display:flex;gap:9px;overflow-x:auto;padding:2px 0 4px;margin:0 -2px;}
+  .chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:var(--amber-soft);border-radius:13px;padding:10px 13px;}
+  .chip .ci{font-size:15px;} .chip .ct{font-size:11.5px;color:#7a5200;font-weight:700;white-space:nowrap;}
+  .appt{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:9px;}
+  .appt .ai{width:40px;height:40px;border-radius:12px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto;}
+  .appt .at{flex:1;} .appt .aa{font-size:13px;font-weight:700;} .appt .ab{font-size:11.5px;color:var(--sub);margin-top:2px;} .appt .atime{font-size:12px;font-weight:800;color:var(--primary);}
+  .fadd{background:var(--primary);color:#fff;border-radius:8px;padding:6px 10px;font-size:10.5px;font-weight:700;flex:0 0 auto;}
+  .search{display:flex;align-items:center;gap:9px;background:#F1F2F6;border-radius:12px;padding:12px 14px;font-size:13px;color:var(--faint);font-weight:600;margin-top:16px;}
+</style>
+</head>
+<body>
+  <h1>리콜 — 홈: 브랜드 모티브 비교</h1>
+  <p class="sub">같은 구성 · A는 브랜드 마크와 "비서 목소리"를 살짝, B는 담백하게</p>
+
+  <div class="row">
+
+    <!-- A: motif -->
+    <div class="col">
+      <div class="label">A. 모티브 있음 <span class="tag a">브랜드+성격</span></div>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="scr">
+          <div class="brandrow"><span class="mark">R</span><span class="bname">리콜</span></div>
+          <div class="ghead"><div class="g1">좋은 아침이에요 👋</div><div class="g2">6월 21일 토요일</div></div>
+          <div class="hero">
+            <div class="hl">다가오는 약속</div>
+            <div class="hm"><div class="hic">🏋</div><div><div class="ht">PT 체험 수업</div><div class="hs">헬스장 트레이너 · 2시간 뒤</div></div><div class="htime">11:00</div></div>
+            <div class="tip"><span class="vmark">R</span>트레이너가 "운동복 챙겨오세요"라고 했어요</div>
+          </div>
+          <div class="sec"><div class="st">챙길 것</div><div class="sa">3</div></div>
+          <div class="chips">
+            <div class="chip"><span class="ci">📵</span><span class="ct">부재중 · 헬스장</span></div>
+            <div class="chip"><span class="ci">💬</span><span class="ct">답장 안 함</span></div>
+            <div class="chip"><span class="ci">📅</span><span class="ct">저장 안 한 약속 2</span></div>
+          </div>
+          <div class="sec"><div class="st">오늘 일정</div><div class="sa">모두 보기</div></div>
+          <div class="appt"><div class="ai">🏥</div><div class="at"><div class="aa">스케일링</div><div class="ab">서울치과</div></div><div class="atime">15:30</div></div>
+          <div class="sec"><div class="st">택배</div></div>
+          <div class="appt"><div class="ai">📦</div><div class="at"><div class="aa">CJ대한통운</div><div class="ab">송장 1234-5678 · 오후 도착</div></div><span class="fadd">추적</span></div>
+          <div class="search">🔍 이 번호, 뭐였지?</div>
+        </div>
+        <div class="tab"><div class="t on"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+      </div>
+      <div class="cap"><b>특징:</b> R 마크 + 비서 목소리(R)로 말 걸기.<br>
+        → <b>기억에 남고 따뜻함</b>. 일러스트/브랜딩 역량도 보임.<br>
+        ⚠ 단, 너무 키우면 "민감 데이터 맡겨도 되나" 신뢰가 흔들릴 수 있음 → <b>지금처럼 절제</b>가 핵심.</div>
+    </div>
+
+    <!-- B: clean -->
+    <div class="col">
+      <div class="label">B. 모티브 없음 <span class="tag b">담백·중립</span></div>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="scr">
+          <div class="ghead" style="padding-top:14px;"><div class="g1">좋은 아침이에요 👋</div><div class="g2">6월 21일 토요일</div></div>
+          <div class="hero">
+            <div class="hl">다가오는 약속</div>
+            <div class="hm"><div class="hic">🏋</div><div><div class="ht">PT 체험 수업</div><div class="hs">헬스장 트레이너 · 2시간 뒤</div></div><div class="htime">11:00</div></div>
+            <div class="tip">💡 트레이너가 "운동복 챙겨오세요"라고 했어요</div>
+          </div>
+          <div class="sec"><div class="st">챙길 것</div><div class="sa">3</div></div>
+          <div class="chips">
+            <div class="chip"><span class="ci">📵</span><span class="ct">부재중 · 헬스장</span></div>
+            <div class="chip"><span class="ci">💬</span><span class="ct">답장 안 함</span></div>
+            <div class="chip"><span class="ci">📅</span><span class="ct">저장 안 한 약속 2</span></div>
+          </div>
+          <div class="sec"><div class="st">오늘 일정</div><div class="sa">모두 보기</div></div>
+          <div class="appt"><div class="ai">🏥</div><div class="at"><div class="aa">스케일링</div><div class="ab">서울치과</div></div><div class="atime">15:30</div></div>
+          <div class="sec"><div class="st">택배</div></div>
+          <div class="appt"><div class="ai">📦</div><div class="at"><div class="aa">CJ대한통운</div><div class="ab">송장 1234-5678 · 오후 도착</div></div><span class="fadd">추적</span></div>
+          <div class="search">🔍 이 번호, 뭐였지?</div>
+        </div>
+        <div class="tab"><div class="t on"><span class="ic">🏠</span>오늘</div><div class="t"><span class="ic">📅</span>캘린더</div><div class="t"><span class="ic">👤</span>사람</div><div class="t"><span class="ic">🗂</span>정리함</div></div>
+      </div>
+      <div class="cap"><b>특징:</b> 마크 없이 타이포·여백 중심.<br>
+        → <b>깔끔하고 신뢰감</b>(핀테크·생산성 앱 느낌).<br>
+        ⚠ 단, 다른 비서 앱과 <b>비슷해 보일 수 있음</b> (브랜드 개성 약함).</div>
+    </div>
+
+  </div>
+</body>
+</html>

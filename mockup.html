@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리콜 — 화면 시안 v1</title>
+<style>
+  :root{
+    --bg:#EEF0F4; --card:#FFFFFF; --line:#EAECF0;
+    --ink:#16181D; --sub:#6B7280; --faint:#9AA1AC;
+    --primary:#4F46E5; --primary-soft:#EEF0FF;
+    --green:#15A34A; --green-soft:#E7F6EC;
+    --amber:#E08600; --amber-soft:#FDF3E2;
+    --red:#DC2626; --red-soft:#FCEBEB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{
+    font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;
+    background:var(--bg); color:var(--ink); padding:40px 24px 80px;
+  }
+  h1.page{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px;}
+  p.page-sub{text-align:center;color:var(--sub);font-size:14px;margin-bottom:36px;}
+  .row{display:flex;gap:28px;justify-content:flex-start;flex-wrap:nowrap;
+       overflow-x:auto;padding:0 12px 24px;}
+  .col{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .label{font-size:13px;font-weight:700;color:var(--sub);}
+  .label .num{display:inline-block;background:var(--primary);color:#fff;border-radius:50%;
+       width:20px;height:20px;line-height:20px;text-align:center;font-size:11px;margin-right:6px;}
+
+  /* phone */
+  .phone{width:300px;height:620px;background:var(--card);border-radius:38px;
+    box-shadow:0 18px 50px rgba(20,24,40,.14);overflow:hidden;position:relative;
+    border:1px solid var(--line);display:flex;flex-direction:column;}
+  .statusbar{height:30px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;font-size:11px;font-weight:700;color:var(--ink);flex:0 0 auto;}
+  .screen{flex:1;overflow-y:auto;padding:6px 16px 16px;}
+  .tabbar{flex:0 0 auto;height:58px;border-top:1px solid var(--line);display:flex;}
+  .tabbar .t{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;font-size:10px;color:var(--faint);}
+  .tabbar .t.on{color:var(--primary);font-weight:700;}
+  .tabbar .t .ic{font-size:17px;}
+
+  .h-title{font-size:20px;font-weight:800;margin:8px 2px 2px;}
+  .h-sub{font-size:12px;color:var(--sub);margin:0 2px 14px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px;margin-bottom:12px;}
+  .card.hl{border:none;}
+  .card .top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:8px;}
+  .card .big{font-size:15px;font-weight:700;}
+  .card .mid{font-size:13px;color:var(--ink);margin-top:2px;}
+  .card .small{font-size:12px;color:var(--sub);margin-top:3px;}
+  .btn{display:inline-block;margin-top:11px;background:var(--primary);color:#fff;
+    border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;}
+  .btn.ghost{background:var(--primary-soft);color:var(--primary);}
+  .pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;}
+  .pill.g{background:var(--green-soft);color:var(--green);}
+  .pill.a{background:var(--amber-soft);color:var(--amber);}
+  .pill.r{background:var(--red-soft);color:var(--red);}
+
+  .avatars{display:flex;gap:14px;margin-top:6px;}
+  .av{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--sub);}
+  .av .circle{width:46px;height:46px;border-radius:50%;background:var(--primary-soft);
+    display:flex;align-items:center;justify-content:center;font-size:20px;}
+
+  /* incoming call full */
+  .call{background:linear-gradient(180deg,#1C1E2A 0%,#2A2D3E 100%);color:#fff;height:100%;
+    display:flex;flex-direction:column;padding:30px 22px 24px;text-align:center;}
+  .call .rel{font-size:26px;font-weight:800;margin-top:30px;}
+  .call .num{font-size:14px;color:#AEB4C2;margin-top:6px;}
+  .call .memcard{background:rgba(255,255,255,.10);border-radius:16px;padding:16px;margin-top:28px;text-align:left;}
+  .call .memcard .line{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;color:#E6E9F0;}
+  .call .kw{font-size:13px;color:#fff;font-weight:600;margin-top:4px;}
+  .call .verdict{display:flex;align-items:center;gap:7px;justify-content:center;
+    margin-top:auto;margin-bottom:18px;font-size:13px;color:#7BE2A0;font-weight:700;}
+  .call .actions{display:flex;gap:40px;justify-content:center;margin-bottom:6px;}
+  .call .ca{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#cfd3dd;}
+  .call .ca .cbtn{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;}
+  .call .ca .cbtn.acc{background:#15A34A;}
+  .call .ca .cbtn.dec{background:#DC2626;}
+
+  /* timeline */
+  .person-head{text-align:center;padding:14px 0 6px;}
+  .person-head .pc{width:58px;height:58px;border-radius:50%;background:var(--primary-soft);
+    display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 8px;}
+  .person-head .pn{font-size:16px;font-weight:800;}
+  .person-head .pp{font-size:12px;color:var(--sub);}
+  .toolbar{display:flex;gap:8px;justify-content:center;margin:12px 0 16px;}
+  .toolbar .tb{flex:1;text-align:center;background:var(--primary-soft);color:var(--primary);
+    border-radius:10px;padding:8px 0;font-size:11px;font-weight:700;}
+  .tl{position:relative;padding-left:18px;}
+  .tl .ev{position:relative;margin-bottom:16px;}
+  .tl .ev::before{content:"";position:absolute;left:-18px;top:4px;width:9px;height:9px;
+    border-radius:50%;background:var(--primary);}
+  .tl .ev::after{content:"";position:absolute;left:-14px;top:13px;bottom:-16px;width:1px;background:var(--line);}
+  .tl .ev:last-child::after{display:none;}
+  .tl .date{font-size:11px;color:var(--faint);font-weight:700;}
+  .tl .txt{font-size:13px;margin-top:3px;}
+
+  /* inbox tabs */
+  .seg{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px;}
+  .seg .s{flex:0 0 auto;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700;
+    background:#F1F2F6;color:var(--sub);}
+  .seg .s.on{background:var(--primary);color:#fff;}
+  .msg{display:flex;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);}
+  .msg .mi{width:38px;height:38px;border-radius:11px;background:var(--primary-soft);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}
+  .msg .mt{flex:1;}
+  .msg .mt .a{font-size:13px;font-weight:700;}
+  .msg .mt .b{font-size:12px;color:var(--sub);margin-top:2px;}
+  .msg .mt .tag{font-size:10px;color:var(--primary);font-weight:700;margin-top:3px;}
+
+  /* home v2 — assistant briefing */
+  .greet{padding:16px 4px 2px;}
+  .greet .hi{font-size:13px;color:var(--sub);font-weight:600;}
+  .greet .brief{font-size:19px;font-weight:800;line-height:1.45;margin-top:7px;letter-spacing:-.3px;}
+  .greet .brief b{color:var(--primary);}
+  .hero{background:linear-gradient(135deg,#4F46E5 0%,#6E5CE8 100%);color:#fff;
+    border-radius:20px;padding:16px;margin:16px 0 18px;box-shadow:0 10px 24px rgba(79,70,229,.28);}
+  .hero .hr-top{display:flex;align-items:center;gap:11px;}
+  .hero .hr-av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.20);
+    display:flex;align-items:center;justify-content:center;font-size:21px;flex:0 0 auto;}
+  .hero .hr-rel{font-size:16px;font-weight:800;}
+  .hero .hr-num{font-size:11px;color:rgba(255,255,255,.78);margin-top:2px;}
+  .hero .hr-desc{font-size:13px;line-height:1.5;margin-top:13px;color:#ECEBFF;}
+  .hero .hr-btn{display:inline-block;margin-top:13px;background:#fff;color:var(--primary);
+    border-radius:10px;padding:9px 15px;font-size:12px;font-weight:700;}
+  .duo{display:flex;gap:10px;}
+  .duo .mini{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;}
+  .duo .mini .mt{font-size:11px;color:var(--sub);font-weight:700;}
+  .duo .mini .mb{font-size:14px;font-weight:800;margin-top:6px;}
+  .duo .mini .ms{font-size:11px;color:var(--faint);margin-top:3px;}
+  .sec-t{font-size:14px;font-weight:800;margin:20px 2px 11px;}
+  .search{display:flex;align-items:center;gap:9px;background:#F1F2F6;border-radius:12px;
+    padding:12px 14px;font-size:13px;color:var(--faint);font-weight:600;}
+  .mem-stat{font-size:11px;color:var(--sub);margin:12px 2px 10px;}
+</style>
+</head>
+<body>
+  <h1 class="page">리콜 (Recall) — 화면 시안 v1</h1>
+  <p class="page-sub">"내 연락을 기억해주는 비서" · 톤: 차분하고 신뢰감 있게 · 함께 보면서 다듬어요</p>
+
+  <div class="row">
+
+    <!-- 1. HOME -->
+    <div class="col">
+      <div class="label"><span class="num">1</span>홈 — 오늘</div>
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span>● ● ●</span></div>
+        <div class="screen">
+          <div class="greet">
+            <div class="hi">👋 좋은 아침이에요</div>
+            <div class="brief">어제 못 받은 전화가 <b>1통</b> 있었어요.<br>아마 <b>○○헬스장</b>일 거예요.</div>
+          </div>
+
+          <div class="hero">
+            <div class="hr-top">
+              <div class="hr-av">🏋</div>
+              <div>
+                <div class="hr-rel">헬스장 (추정)</div>
+                <div class="hr-num">010-1234-5678 · 어제 18:32</div>
+              </div>
+            </div>
+            <div class="hr-desc">3일 전 ‘PT 상담’ 문자를 주고받은 번호예요. 체험 예약 확인 전화일 수 있어요.</div>
+            <span class="hr-btn">누구였는지 보기 →</span>
+          </div>
+
+          <div class="duo">
+            <div class="mini">
+              <div class="mt">📦 오늘 도착</div>
+              <div class="mb">CJ대한통운</div>
+              <div class="ms">오후 도착 예정</div>
+            </div>
+            <div class="mini">
+              <div class="mt">📅 다가오는 예약</div>
+              <div class="mb">PT 체험</div>
+              <div class="ms">토 오전 11시</div>
+            </div>
+          </div>
+
+          <div class="sec-t">내 연락 기억</div>
+          <div class="search">🔍 이 번호, 뭐였지?</div>
+          <div class="mem-stat">리콜이 기억하는 연락 <b>48명</b></div>
+          <div class="avatars">
+            <div class="av"><div class="circle">🏋</div>헬스장</div>
+            <div class="av"><div class="circle">🏥</div>치과</div>
+            <div class="av"><div class="circle">📦</div>택배기사</div>
+            <div class="av"><div class="circle">🥕</div>중고거래</div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="t on"><span class="ic">🏠</span>홈</div>
+          <div class="t"><span class="ic">📇</span>기억</div>
+          <div class="t"><span class="ic">🗂</span>정리함</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. INCOMING CALL -->
+    <div class="col">
+      <div class="label"><span class="num">2</span>전화 수신 카드 ★</div>
+      <div class="phone">
+        <div class="call">
+          <div class="rel">🏋 헬스장 <span style="font-size:15px;color:#AEB4C2;font-weight:600;">(추정)</span></div>
+          <div class="num">010-1234-5678</div>
+
+          <div class="memcard">
+            <div class="line">🟢 <b>최근 연락 있음</b></div>
+            <div class="line">💬 3일 전 · 문자 2건</div>
+            <div class="kw">“PT 상담 · 체험 수업 · 토요일”</div>
+          </div>
+
+          <div class="verdict">✓ 받아도 될 가능성이 높아요</div>
+          <div class="actions">
+            <div class="ca"><div class="cbtn dec">✕</div>거절</div>
+            <div class="ca"><div class="cbtn acc">📞</div>받기</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MISSED CALL RECAP -->
+    <div class="col">
+      <div class="label"><span class="num">3</span>부재중 복기</div>
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span>● ● ●</span></div>
+        <div class="screen">
+          <div class="h-title">못 받은 전화</div>
+          <div class="h-sub">어제 오후 6시 32분</div>
+
+          <div class="card hl" style="background:var(--primary-soft);">
+            <div class="big" style="color:var(--primary);">🏋 ○○헬스장 (추정)</div>
+            <div class="small">010-1234-5678</div>
+          </div>
+
+          <div class="card">
+            <div class="top">🤖 AI가 분석했어요</div>
+            <div class="mid">3일 전 <b>PT 상담</b> 문자를 주고받은 번호예요.<br>
+              <b>체험 수업 예약 확인</b> 전화일 수 있어요.</div>
+            <div style="margin-top:10px;">
+              <span class="pill g">신뢰도 높음</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="top">이렇게 할까요?</div>
+            <span class="btn">문자로 답장하기</span>
+            <span class="btn ghost" style="margin-left:6px;">다시 전화</span>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="t"><span class="ic">🏠</span>홈</div>
+          <div class="t on"><span class="ic">📇</span>기억</div>
+          <div class="t"><span class="ic">🗂</span>정리함</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. PERSON DETAIL / TIMELINE -->
+    <div class="col">
+      <div class="label"><span class="num">4</span>사람 상세 · 기록</div>
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span>● ● ●</span></div>
+        <div class="screen">
+          <div class="person-head">
+            <div class="pc">🏋</div>
+            <div class="pn">헬스장 트레이너 <span style="font-size:12px;color:var(--sub);">(추정)</span></div>
+            <div class="pp">010-1234-5678 · <span class="pill g" style="padding:1px 8px;">신뢰</span></div>
+          </div>
+          <div class="toolbar">
+            <div class="tb">✏️ 메모</div>
+            <div class="tb">🏷 관계 수정</div>
+            <div class="tb">🚫 차단</div>
+          </div>
+
+          <div class="card" style="padding:11px 13px;">
+            <div class="top">🤖 AI 요약</div>
+            <div class="mid">PT 체험 수업을 상담 중. 토요일 11시 방문 예정.</div>
+          </div>
+
+          <div class="tl" style="margin-top:4px;">
+            <div class="ev"><div class="date">3일 전 · 문자</div>
+              <div class="txt">“토요일 오전 11시에 체험 가능하세요?”</div></div>
+            <div class="ev"><div class="date">3일 전 · 문자</div>
+              <div class="txt">“네 가능합니다! 운동복만 챙겨오세요 😊”</div></div>
+            <div class="ev"><div class="date">어제 · 통화</div>
+              <div class="txt">부재중 (32초)</div></div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="t"><span class="ic">🏠</span>홈</div>
+          <div class="t on"><span class="ic">📇</span>기억</div>
+          <div class="t"><span class="ic">🗂</span>정리함</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. INBOX / SORTED -->
+    <div class="col">
+      <div class="label"><span class="num">5</span>정리함 — 광고 거른 문자</div>
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span>● ● ●</span></div>
+        <div class="screen">
+          <div class="h-title">정리함</div>
+          <div class="h-sub">광고는 숨기고, 중요한 것만</div>
+          <div class="seg">
+            <div class="s on">전체</div>
+            <div class="s">📦 택배</div>
+            <div class="s">📅 예약</div>
+            <div class="s">🔑 인증</div>
+            <div class="s">👤 지인</div>
+          </div>
+
+          <div class="msg">
+            <div class="mi">📦</div>
+            <div class="mt"><div class="a">CJ대한통운</div>
+              <div class="b">상품이 배송 출발했습니다</div>
+              <div class="tag">택배 · 오늘 도착</div></div>
+          </div>
+          <div class="msg">
+            <div class="mi">🏋</div>
+            <div class="mt"><div class="a">010-1234-5678</div>
+              <div class="b">토요일 11시 체험 가능하세요?</div>
+              <div class="tag">예약 · 헬스장</div></div>
+          </div>
+          <div class="msg">
+            <div class="mi">🏥</div>
+            <div class="mt"><div class="a">서울치과</div>
+              <div class="b">내일 오전 스케일링 예약 확인</div>
+              <div class="tag">예약 · 병원</div></div>
+          </div>
+          <div class="msg">
+            <div class="mi">🥕</div>
+            <div class="mt"><div class="a">당근 이웃</div>
+              <div class="b">지금 거래 가능하실까요?</div>
+              <div class="tag">지인 · 중고거래</div></div>
+          </div>
+
+          <div style="text-align:center;font-size:11px;color:var(--faint);margin-top:14px;">
+            ⌄ 광고 23건 숨김
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="t"><span class="ic">🏠</span>홈</div>
+          <div class="t"><span class="ic">📇</span>기억</div>
+          <div class="t on"><span class="ic">🗂</span>정리함</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

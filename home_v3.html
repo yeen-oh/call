@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리콜 — 홈 v3</title>
+<style>
+  :root{
+    --bg:#EEF0F4; --card:#FFFFFF; --line:#EAECF0;
+    --ink:#16181D; --sub:#6B7280; --faint:#9AA1AC;
+    --primary:#4F46E5; --primary-soft:#EEF0FF;
+    --green:#15A34A; --green-soft:#E7F6EC;
+    --amber:#E08600; --amber-soft:#FDF3E2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;
+    background:var(--bg);color:var(--ink);padding:40px 24px 80px;display:flex;flex-direction:column;align-items:center;}
+  h1{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px;}
+  p.sub{text-align:center;color:var(--sub);font-size:14px;margin-bottom:34px;}
+
+  .phone{width:308px;height:640px;background:var(--card);border-radius:38px;
+    box-shadow:0 18px 50px rgba(20,24,40,.14);overflow:hidden;position:relative;
+    border:1px solid var(--line);display:flex;flex-direction:column;}
+  .statusbar{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:11px;font-weight:700;flex:0 0 auto;}
+  .screen{flex:1;overflow-y:auto;padding:6px 16px 16px;}
+  .tabbar{flex:0 0 auto;height:58px;border-top:1px solid var(--line);display:flex;}
+  .tabbar .t{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--faint);}
+  .tabbar .t.on{color:var(--primary);font-weight:700;}
+  .tabbar .t .ic{font-size:17px;}
+  .pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;}
+  .pill.g{background:var(--green-soft);color:var(--green);}
+
+  .banner{display:flex;align-items:center;justify-content:space-between;
+    background:var(--amber-soft);border-radius:12px;padding:10px 13px;margin:10px 0 14px;font-size:12.5px;color:#7a5200;}
+  .banner b{color:#5e3f00;}
+  .banner .bview{font-size:12px;font-weight:800;color:var(--amber);}
+
+  .hsearch{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--primary);
+    border-radius:14px;padding:14px 15px;font-size:14px;color:var(--primary);font-weight:700;
+    box-shadow:0 4px 14px rgba(79,70,229,.12);}
+
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 11px;}
+  .sec .st{font-size:16px;font-weight:800;}
+  .sec .sa{font-size:11px;color:var(--primary);font-weight:700;}
+
+  /* 오늘 — horizontal cards */
+  .today-h{display:flex;gap:10px;overflow-x:auto;padding:1px 1px 4px;margin:0 -2px;}
+  .tcard{flex:0 0 auto;width:138px;border-radius:15px;padding:13px;background:#fff;border:1px solid var(--line);}
+  .tcard .tk{font-size:11px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:5px;}
+  .tcard .tv{font-size:14px;font-weight:800;margin-top:7px;}
+  .tcard .ts{font-size:11px;color:var(--faint);margin-top:3px;}
+  .tcard.act{background:var(--primary-soft);border-color:transparent;}
+  .tcard.act .tk{color:var(--primary);}
+  .tcard .tbtn{display:inline-block;margin-top:9px;background:var(--primary);color:#fff;border-radius:8px;padding:5px 10px;font-size:10px;font-weight:700;}
+
+  /* people */
+  .mstat{font-size:11px;color:var(--faint);font-weight:700;}
+  .grp{font-size:11px;font-weight:800;color:var(--faint);margin:8px 2px 6px;letter-spacing:.3px;}
+  .prow{display:flex;align-items:center;gap:11px;padding:10px 4px;border-bottom:1px solid var(--line);}
+  .prow .pi{width:42px;height:42px;border-radius:13px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto;}
+  .prow .pt{flex:1;}
+  .prow .pa{font-size:13.5px;font-weight:700;}
+  .prow .pa .est{font-size:10px;color:var(--faint);font-weight:600;margin-left:3px;}
+  .prow .pb{font-size:12px;color:var(--sub);margin-top:2px;}
+
+  .cap{font-size:12.5px;color:var(--sub);line-height:1.7;text-align:center;margin-top:18px;max-width:330px;}
+  .cap b{color:var(--ink);}
+</style>
+</head>
+<body>
+  <h1>리콜 — 홈 v3</h1>
+  <p class="sub">기억 중심(B) + "오늘" 섹션을 가로 카드로 추가</p>
+
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>● ● ●</span></div>
+    <div class="screen">
+
+      <div class="banner">
+        <span>⚠ 어제 못 받은 전화 · <b>헬스장</b>(추정)</span>
+        <span class="bview">보기</span>
+      </div>
+
+      <div class="hsearch">🔍 이 번호, 뭐였지?</div>
+
+      <!-- 오늘 -->
+      <div class="sec"><div class="st">오늘</div><div class="sa">모두 보기</div></div>
+      <div class="today-h">
+        <div class="tcard">
+          <div class="tk">📦 택배</div>
+          <div class="tv">CJ대한통운</div>
+          <div class="ts">오후 도착 예정</div>
+        </div>
+        <div class="tcard">
+          <div class="tk">📅 예약</div>
+          <div class="tv">PT 체험</div>
+          <div class="ts">토 오전 11시 · 헬스장</div>
+        </div>
+        <div class="tcard act">
+          <div class="tk">✅ 챙길 것</div>
+          <div class="tv">재배송 신청</div>
+          <div class="ts">오늘 마감</div>
+          <span class="tbtn">신청하기</span>
+        </div>
+      </div>
+
+      <!-- 사람들 -->
+      <div class="sec"><div class="st">내가 연락한 사람들</div><div class="mstat">48명</div></div>
+      <div class="grp">최근 연락</div>
+      <div class="prow">
+        <div class="pi">🏋</div>
+        <div class="pt"><div class="pa">헬스장 트레이너 <span class="est">추정</span></div>
+          <div class="pb">3일 전 · PT 상담 · 체험 수업</div></div>
+        <span class="pill g">신뢰</span>
+      </div>
+      <div class="prow">
+        <div class="pi">🏥</div>
+        <div class="pt"><div class="pa">서울치과</div>
+          <div class="pb">5일 전 · 스케일링 예약 확인</div></div>
+        <span class="pill g">신뢰</span>
+      </div>
+      <div class="prow">
+        <div class="pi">📦</div>
+        <div class="pt"><div class="pa">택배기사 <span class="est">추정</span></div>
+          <div class="pb">어제 · 부재중 배송 문자</div></div>
+      </div>
+      <div class="grp">자주 연락</div>
+      <div class="prow">
+        <div class="pi">🥕</div>
+        <div class="pt"><div class="pa">당근 이웃 <span class="est">모니터 거래</span></div>
+          <div class="pb">1주 전 · 직거래 약속</div></div>
+      </div>
+
+    </div>
+    <div class="tabbar">
+      <div class="t on"><span class="ic">📇</span>기억</div>
+      <div class="t"><span class="ic">📞</span>통화</div>
+      <div class="t"><span class="ic">🗂</span>정리함</div>
+    </div>
+  </div>
+
+  <div class="cap">
+    위 <b>못 받은 전화 띠</b> → <b>검색</b> → <b>오늘(가로 카드)</b> → <b>내가 연락한 사람들</b>.<br>
+    택배·일정이 제대로 보이면서도, <b>가로 스크롤</b>이라 세로 알림 스택처럼 안 쌓여요.<br>
+    여전히 본문 주인공은 <b>"사람들"</b> → 기억 비서 정체성 유지.
+  </div>
+</body>
+</html>

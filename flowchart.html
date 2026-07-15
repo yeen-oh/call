@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>리콜 — 화면 플로우차트</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  body{font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;background:#fff;color:#16181D;padding:34px 26px 80px;}
+  h1{font-size:24px;font-weight:800;text-align:center;}
+  p.sub{text-align:center;color:#6B7280;font-size:14px;margin:6px 0 18px;}
+  .legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;font-size:12.5px;}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block;}
+  .mermaid{display:flex;justify-content:center;}
+</style>
+</head>
+<body>
+  <h1>리콜 — 화면 플로우차트</h1>
+  <p class="sub">진입점 · 화면 이동 · 외부 이벤트(전화·문자)를 한눈에</p>
+  <div class="legend">
+    <span><i style="background:#E7F6EC;border:1px solid #15A34A"></i> 앱 시작</span>
+    <span><i style="background:#FDF3E2;border:1px solid #E08600"></i> 외부 이벤트(전화·문자)</span>
+    <span><i style="background:#EEF0FF;border:1px solid #4F46E5"></i> 하단 탭</span>
+    <span><i style="background:#4F46E5"></i> 시그니처(스와이프)</span>
+  </div>
+
+  <div class="mermaid">
+flowchart TD
+  start(["앱 실행"]):::entry --> first{"첫 사용?"}
+  first -- "예" --> onboard["온보딩 · 권한 동의"]
+  first -- "아니오" --> home
+  onboard --> home
+
+  subgraph tabs["하단 탭 · 항상 이동 가능"]
+    direction LR
+    home["🏠 오늘 (홈)"]
+    cal["📅 캘린더"]
+    people["👤 사람"]
+    inbox["🗂 정리함"]
+  end
+
+  home -->|"'확인할 것 N개' 배너 탭"| deck["🃏 정리 덱<br/>(스와이프)"]:::sig
+  inbox -->|"진입"| deck
+  deck -->|"카드 탭"| sheet["바텀시트 상세<br/>(스크롤)"]
+  sheet -->|"추가 → 일정으로"| home
+  sheet -->|"무시"| deck
+
+  home -->|"일정 항목 탭"| evt["일정 상세"]
+  cal -->|"일정 탭"| evt
+  people -->|"진입"| plist["사람 목록"]
+  plist -->|"사람 탭"| pdetail["사람 상세 ⭐"]
+  pdetail --> hist["지난 대화 이력"]
+
+  callin(["📞 전화 수신"]):::ext --> callscr["수신 화면<br/>· 맥락 안내"]
+  callscr -->|"받기"| during["통화"]
+  during --> sumr["통화 후 요약"]
+  sumr --> pdetail
+  callscr -->|"거절 · 못 받음"| missed["부재중"]
+  missed -->|"홈에 표시"| home
+  missed -->|"상세"| md["부재중 상세<br/>· 답장 / 재통화"]
+
+  msgin(["💬 택배·예약·약속 문자"]):::ext -->|"AI 분석"| inbox
+
+  home -->|"우상단 설정"| privacy["프라이버시 센터"]
+
+  class home,cal,people,inbox tab
+  classDef entry fill:#E7F6EC,stroke:#15A34A,color:#15532b;
+  classDef ext fill:#FDF3E2,stroke:#E08600,color:#7a4a00;
+  classDef tab fill:#EEF0FF,stroke:#4F46E5,color:#27227a;
+  classDef sig fill:#4F46E5,stroke:#4F46E5,color:#fff;
+  </div>
+
+  <script>mermaid.initialize({startOnLoad:true, theme:'neutral', flowchart:{htmlLabels:true, curve:'basis'}});</script>
+</body>
+</html>

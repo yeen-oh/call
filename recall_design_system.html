@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recall Design System Guide</title>
+<style>
+  :root {
+    --primary: #4F46E5;
+    --primary-end: #7C5CE6;
+    --primary-soft: #EEF0FF;
+    --bg: #F6F7FA;
+    --surface: #FFFFFF;
+    --surface-muted: #F1F2F6;
+    --border: #EAECF0;
+    --text: #16181D;
+    --sub: #6B7280;
+    --faint: #9AA1AC;
+    --success: #15A34A;
+    --success-bg: #E7F6EC;
+    --warning: #E08600;
+    --warning-bg: #FDF3E2;
+    --danger: #DC2626;
+    --danger-bg: #FCEBEB;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-sheet: 24px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+  }
+  .hero {
+    min-height: 360px;
+    padding: 72px 7vw 64px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-end));
+  }
+  .eyebrow {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: .88;
+  }
+  h1 {
+    max-width: 860px;
+    margin: 0;
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+  .hero-copy {
+    max-width: 760px;
+    margin: 22px 0 0;
+    color: rgba(255,255,255,.88);
+    font-size: 18px;
+  }
+  main {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 88px;
+  }
+  section { margin-top: 56px; }
+  h2 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
+  h3 { margin: 0 0 14px; font-size: 18px; }
+  .lead { max-width: 820px; margin: 0 0 24px; color: var(--sub); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .panel, .card, .component {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+  }
+  .panel { padding: 24px; }
+  .principle {
+    min-height: 168px;
+    padding: 22px;
+  }
+  .principle strong {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
+  .principle p { margin: 0; color: var(--sub); }
+  .table {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 190px 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .row:last-child { border-bottom: 0; }
+  .head { background: var(--surface-muted); font-weight: 800; color: var(--text); }
+  .token { color: var(--primary); font-weight: 800; }
+  .muted { color: var(--sub); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+  .swatch {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+  }
+  .chip-color { height: 84px; }
+  .meta { padding: 12px; }
+  .meta p { margin: 0; }
+  .meta .name { font-size: 13px; font-weight: 800; }
+  .meta .value { margin-top: 3px; color: var(--sub); font-size: 12px; }
+  .type-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .type-row:last-child { border-bottom: 0; }
+  .type-label { color: var(--primary); font-size: 13px; font-weight: 800; }
+  .headline { font-size: 26px; font-weight: 800; line-height: 1.3; }
+  .title1 { font-size: 21px; font-weight: 800; line-height: 1.35; }
+  .title2 { font-size: 17px; font-weight: 700; line-height: 1.4; }
+  .title3 { font-size: 15px; font-weight: 700; line-height: 1.4; }
+  .body1 { font-size: 15px; }
+  .body2 { font-size: 13px; }
+  .caption { font-size: 12px; font-weight: 700; color: var(--sub); }
+  .component-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+  .component { padding: 22px; }
+  .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  button {
+    min-width: 118px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--radius-md);
+    padding: 0 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: default;
+  }
+  .btn-primary { color: #fff; background: var(--primary); }
+  .btn-secondary { color: var(--primary); background: var(--primary-soft); }
+  .btn-neutral { color: var(--sub); background: var(--surface-muted); }
+  .btn-danger { color: var(--danger); background: var(--danger-bg); }
+  .status-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .found { color: var(--warning); background: var(--warning-bg); }
+  .confirmed { color: var(--success); background: var(--success-bg); }
+  .suggested { color: var(--primary); background: var(--primary-soft); }
+  .risk { color: var(--danger); background: var(--danger-bg); }
+  .unknown { color: var(--sub); background: var(--surface-muted); }
+  .recall-card {
+    margin-top: 14px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+  }
+  .time { margin: 0; color: var(--primary); font-size: 13px; font-weight: 800; }
+  .card-title { margin: 7px 0 0; font-size: 21px; font-weight: 800; }
+  .card-sub { margin: 4px 0 0; color: var(--sub); font-size: 13px; }
+  .evidence {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--surface-muted);
+    color: #4A4F59;
+    font-size: 13px;
+  }
+  .sheet {
+    margin-top: 14px;
+    padding: 14px 18px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    background: #fff;
+  }
+  .grabber {
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 16px;
+    border-radius: 999px;
+    background: #DDE0E6;
+  }
+  .voice-list { display: grid; gap: 12px; }
+  .voice {
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    font-weight: 700;
+  }
+  @media (max-width: 720px) {
+    .row { grid-template-columns: 1fr; gap: 6px; }
+    .type-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Recall Design System Guide</p>
+    <h1>토스·당근의 색이 아니라, 시스템을 만드는 방식을 참고한 리콜 가이드</h1>
+    <p class="hero-copy">컬러는 리콜의 기존 인디고 기반 정체성을 유지합니다. 참고한 것은 surface 분리, 상태 계약, 컴포넌트 역할, 빈 상태와 보이스까지 문서화하는 방식입니다.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Reference Method</h2>
+      <p class="lead">외부 디자인 시스템에서 직접 가져온 것은 색상 값이 아니라, 제품을 일관되게 운영하기 위한 문서 구조와 판단 기준입니다.</p>
+      <div class="grid">
+        <article class="panel principle"><strong>Surface Split</strong><p>앱 UI, 포트폴리오 소개 화면, 실험 목업을 분리해 토큰 승격 기준을 명확히 둡니다.</p></article>
+        <article class="panel principle"><strong>State Contract</strong><p>버튼, 칩, 입력, 카드마다 default, pressed, disabled, loading, focus, confirmed 상태를 정의합니다.</p></article>
+        <article class="panel principle"><strong>Content First</strong><p>문자 근거, 사람, 시간, 다음 행동을 장식보다 먼저 읽히게 합니다.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Product Principles</h2>
+      <div class="table">
+        <div class="row head"><div>Principle</div><div>Meaning</div><div>UI Rule</div></div>
+        <div class="row"><div class="token">Trust Before Automation</div><div>자동 처리보다 확인 가능한 정리가 먼저입니다.</div><div class="muted">추정은 추정이라고 말하고, 문자 근거를 가까이에 둡니다.</div></div>
+        <div class="row"><div class="token">Context First</div><div>리콜의 단위는 날짜가 아니라 사람, 약속, 문자 근거, 다음 행동입니다.</div><div class="muted">일정 카드에 사람/장소/출처를 함께 표시합니다.</div></div>
+        <div class="row"><div class="token">Calm Mobile Utility</div><div>매일 보는 생활 도구이므로 빠른 스캔이 중요합니다.</div><div class="muted">primary CTA는 화면당 하나, 장식 shadow는 최소화합니다.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Color Tokens</h2>
+      <p class="lead">색상은 리콜 목업에서 검증된 인디고 기반 파운데이션을 유지합니다.</p>
+      <div class="swatches">
+        <article class="swatch"><div class="chip-color" style="background:#4F46E5"></div><div class="meta"><p class="name">indigo/500</p><p class="value">#4F46E5</p></div></article>
+        <article class="swatch"><div class="chip-color" style="background:#7C5CE6"></div><div class="meta"><p class="name">indigo/gradient-end</p><p class="value">#7C5CE6</p></div></article>
+        <article class="swatch"><div class="chip-color" style="background:#EEF0FF"></div><div class="meta"><p class="name">indigo/tint</p><p class="value">#EEF0FF</p></div></article>
+        <article class="swatch"><div class="chip-color" style="background:#F6F7FA"></div><div class="meta"><p class="name">gray/50</p><p class="value">#F6F7FA</p></div></article>
+        <article class="swatch"><div class="chip-color" style="background:#EAECF0"></div><div class="meta"><p class="name">gray/200</p><p class="value">#EAECF0</p></div></article>
+        <article class="swatch"><div class="chip-color" style="background:#16181D"></div><div class="meta"><p class="name">gray/800</p><p class="value">#16181D</p></div></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Typography</h2>
+      <div class="type-row"><span class="type-label">Headline · 26/700</span><span class="headline">문자 속 약속을 기억해요</span></div>
+      <div class="type-row"><span class="type-label">Title1 · 21/700</span><span class="title1">오늘 리콜이 챙긴 정보예요</span></div>
+      <div class="type-row"><span class="type-label">Title2 · 17/600</span><span class="title2">오늘의 약속</span></div>
+      <div class="type-row"><span class="type-label">Title3 · 15/600</span><span class="title3">PT 예약</span></div>
+      <div class="type-row"><span class="type-label">Body1 · 15/400</span><span class="body1">자동 저장하지 않고, 확인한 것만 일정에 추가해요.</span></div>
+      <div class="type-row"><span class="type-label">Body2 · 13/400</span><span class="body2">관련 문자에서 날짜와 준비물을 찾았어요.</span></div>
+      <div class="type-row"><span class="type-label">Caption · 12/500</span><span class="caption">오후 3:00 · 문자 근거</span></div>
+    </section>
+
+    <section>
+      <h2>Component Contracts</h2>
+      <p class="lead">컴포넌트는 생김새뿐 아니라 역할, 필수 정보, 상태, 금지 규칙까지 한 세트로 정의합니다.</p>
+      <div class="component-grid">
+        <article class="component">
+          <h3>Button</h3>
+          <div class="button-row">
+            <button class="btn-primary">일정에 추가</button>
+            <button class="btn-secondary">문자 보기</button>
+            <button class="btn-neutral">나중에</button>
+            <button class="btn-danger">기억 삭제</button>
+          </div>
+          <p class="lead" style="margin:16px 0 0">States: default, pressed, disabled, loading, focus. Loading 중에도 너비는 유지합니다.</p>
+        </article>
+
+        <article class="component">
+          <h3>Status Chip</h3>
+          <div class="status-row">
+            <span class="status found">찾았어요</span>
+            <span class="status suggested">추정</span>
+            <span class="status confirmed">확정됨</span>
+            <span class="status risk">의심 번호</span>
+            <span class="status unknown">근거 없음</span>
+          </div>
+          <p class="lead" style="margin:16px 0 0">Chip은 상태 설명이며 액션처럼 보이면 안 됩니다.</p>
+        </article>
+
+        <article class="component">
+          <h3>Recall Card</h3>
+          <div class="recall-card">
+            <p class="time">오후 3:00</p>
+            <p class="card-title">PT 예약</p>
+            <p class="card-sub">김민준 트레이너 · 스타일 헬스장</p>
+            <div class="evidence">관련 문자에서 확인했어요 · 운동복과 실내화 준비</div>
+          </div>
+        </article>
+
+        <article class="component">
+          <h3>Bottom Sheet</h3>
+          <div class="sheet">
+            <div class="grabber"></div>
+            <p class="card-title">이 번호, 누구였지?</p>
+            <p class="card-sub">최근 문자에서 헬스장 PT 상담으로 추정했어요.</p>
+            <div class="evidence">“오늘 상담 가능하시면 편하게 전화 주세요.”</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>State Copy</h2>
+      <p class="lead">당근/토스 가이드처럼 빈 상태, 오류, 성공, 추정 상태의 말투까지 시스템에 포함합니다.</p>
+      <div class="voice-list">
+        <div class="voice">피부과 예약을 찾았어요</div>
+        <div class="voice">내일 오후 5시로 추정돼요</div>
+        <div class="voice">문자에서 이렇게 확인했어요</div>
+        <div class="voice">이 번호와 나눈 최근 문자를 찾지 못했어요</div>
+        <div class="voice">자동 저장하지 않고, 확인한 것만 일정에 추가해요</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
